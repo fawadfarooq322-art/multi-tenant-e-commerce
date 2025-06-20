@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/shared/navbar";
+import { Footer } from "@/components/shared/footer";
 
 export default function HomeLayout({
   children,
@@ -8,7 +9,8 @@ export default function HomeLayout({
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      {children}
+      <main className="flex-1 bg-[#F4F4F0]">{children}</main>
+      <Footer />
     </div>
   );
 }
