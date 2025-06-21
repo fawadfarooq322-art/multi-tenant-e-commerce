@@ -42,7 +42,7 @@ const navbarItems = [
 export function Navbar() {
   const pathname = usePathname();
 
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(true);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   return (
     <>
