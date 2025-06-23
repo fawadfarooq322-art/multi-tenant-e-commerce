@@ -35,12 +35,10 @@ export default async function HomeLayout({
     }),
   }));
 
-  console.log("formattedCategories", formattedCategories);
-
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <SearchFilters categories={categories.docs} />
+      <SearchFilters categories={formattedCategories} />
       <main className="flex-1 bg-[#F4F4F0]">{children}</main>
       <Footer />
     </div>
