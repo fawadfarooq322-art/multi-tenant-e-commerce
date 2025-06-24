@@ -1,22 +1,114 @@
-import { Category } from "@/payload-types";
+"use client";
+
+import { CustomCategory } from "@/types";
 import { CategoryDropdown } from "./category-dropdown";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { ListFilterIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface CategoriesListProps {
-  categories: Category[];
+  categories: CustomCategory[];
 }
 
 export function CategoriesList({ categories }: CategoriesListProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+  const viewAllRef = useRef<HTMLDivElement>(null);
+
+  const [visibleCount, setVisibleCount] = useState(0);
+  const [isAnyHovered, setIsAnyHovered] = useState(false);
+  // const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const activeCategory = "all";
+
+  // Logic to highlight the view all button if the currently selected category isn't visible in the container
+  const activeCategoryIndex = categories.findIndex(
+    (category) => category.slug === activeCategory
+  );
+  const isActiveCategoryHidden =
+    activeCategoryIndex >= visibleCount && activeCategoryIndex !== -1;
+
+  useEffect(() => {
+    const calculateVisibleCount = () => {
+      if (!containerRef.current || !measureRef.current || !viewAllRef.current)
+        return;
+
+      const containerWidth = containerRef.current.offsetWidth;
+      const viewAllWidth = viewAllRef.current.offsetWidth;
+      const availableWidth = containerWidth - viewAllWidth;
+
+      const items = Array.from(measureRef.current.children);
+      let totalWidth = 0;
+      let visibleCount = 0;
+
+      for (const item of items) {
+        const itemWidth = item.getBoundingClientRect().width;
+        if (totalWidth + itemWidth > availableWidth) break;
+
+        totalWidth += itemWidth;
+        visibleCount++;
+      }
+
+      setVisibleCount(visibleCount);
+    };
+
+    const resizeObserver = new ResizeObserver(calculateVisibleCount);
+    resizeObserver.observe(containerRef.current!);
+
+    return () => {
+      resizeObserver.disconnect();
+    };
+  }, [categories.length]);
+
   return (
     <div className="relative w-full">
-      <div className="flex flex-nowrap items-center">
+      {/* Hidden categories to measure the width of the container */}
+      <div
+        ref={measureRef}
+        className="absolute opacity-0 pointer-events-none flex"
+        style={{ position: "fixed", top: -9999, left: -9999 }}
+      >
         {categories.map((category) => (
           <CategoryDropdown
             key={category.id}
             category={category}
-            isActive={false}
+            isActive={activeCategory === category.slug}
             isNavigationHovered={false}
           />
         ))}
+      </div>
+
+      {/* Visible categories list */}
+      <div
+        ref={containerRef}
+        className="flex flex-nowrap items-center"
+        onMouseEnter={() => setIsAnyHovered(true)}
+        onMouseLeave={() => setIsAnyHovered(false)}
+      >
+        {categories.slice(0, visibleCount).map((category) => (
+          <CategoryDropdown
+            key={category.id}
+            category={category}
+            isActive={activeCategory === category.slug}
+            isNavigationHovered={isAnyHovered}
+          />
+        ))}
+
+        {/* View all button */}
+        <div ref={viewAllRef} className="shrink-0">
+          <Button
+            className={cn(
+              "h-11 px-4 bg-transparent border-transparent rounded-full hover:bg-white hover:border-primary text-black",
+              isActiveCategoryHidden &&
+                !isAnyHovered &&
+                "bg-white border-primary"
+            )}
+          >
+            View All
+            <ListFilterIcon className="ml-2" />
+          </Button>
+        </div>
       </div>
     </div>
   );
