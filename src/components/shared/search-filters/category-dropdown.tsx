@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Category } from "@/payload-types";
+import { CustomCategory } from "@/types";
 import { useRef } from "react";
 import { useState } from "react";
 
@@ -10,7 +10,7 @@ import { SubcategoriesMenu } from "./subcategories-menu";
 import { useDropdownPosition } from "./use-dropdown-position";
 
 interface CategoryDropdownProps {
-  category: Category;
+  category: CustomCategory;
   isActive: boolean;
   isNavigationHovered: boolean;
 }
@@ -48,21 +48,23 @@ export function CategoryDropdown({
           variant={"elevated"}
           className={cn(
             "h-11 px-4 bg-transparent border-transparent rounded-full hover:bg-white hover:border-primary text-black",
-            isActive && !isNavigationHovered && "bg-white border-primary"
+            isActive && !isNavigationHovered && "bg-white border-primary",
+            isOpen &&
+              "bg-white border-primary shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -translate-x-[4px] -translate-y-[4px]"
           )}
         >
           <h3>{category.name}</h3>
         </Button>
 
         {/* TODO: Change type here by removing "docs" */}
-        {category.subcategories?.length && (
+        {category.subcategories?.length ? (
           <div
             className={cn(
               "opacity-0 absolute -bottom-3 w-0 h-0 border-l-[10px] border-r-[10px] border-b-[10px] border-l-transparent border-r-transparent border-b-black left-1/2 -translate-x-1/2",
               isOpen && "opacity-100"
             )}
           />
-        )}
+        ) : null}
       </div>
 
       <SubcategoriesMenu
