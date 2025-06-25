@@ -8,6 +8,7 @@ import { useState } from "react";
 
 import { SubcategoriesMenu } from "./subcategories-menu";
 import { useDropdownPosition } from "./use-dropdown-position";
+import Link from "next/link";
 
 interface CategoryDropdownProps {
   category: CustomCategory;
@@ -53,7 +54,9 @@ export function CategoryDropdown({
               "bg-white border-primary shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -translate-x-[4px] -translate-y-[4px]"
           )}
         >
-          <h3>{category.name}</h3>
+          <Link href={category.slug === "all" ? "/" : `/${category.slug}`}>
+            <h3>{category.name}</h3>
+          </Link>
         </Button>
 
         {/* TODO: Change type here by removing "docs" */}

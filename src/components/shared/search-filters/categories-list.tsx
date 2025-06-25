@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ListFilterIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CategoriesSidebar } from "./categories-sidebar";
 
 interface CategoriesListProps {
   categories: CustomCategory[];
@@ -18,7 +19,7 @@ export function CategoriesList({ categories }: CategoriesListProps) {
 
   const [visibleCount, setVisibleCount] = useState(0);
   const [isAnyHovered, setIsAnyHovered] = useState(false);
-  // const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const activeCategory = "all";
 
@@ -62,54 +63,63 @@ export function CategoriesList({ categories }: CategoriesListProps) {
   }, [categories.length]);
 
   return (
-    <div className="relative w-full">
-      {/* Hidden categories to measure the width of the container */}
-      <div
-        ref={measureRef}
-        className="absolute opacity-0 pointer-events-none flex"
-        style={{ position: "fixed", top: -9999, left: -9999 }}
-      >
-        {categories.map((category) => (
-          <CategoryDropdown
-            key={category.id}
-            category={category}
-            isActive={activeCategory === category.slug}
-            isNavigationHovered={false}
-          />
-        ))}
-      </div>
+    <>
+      <CategoriesSidebar
+        open={isSidebarOpen}
+        onOpenChange={setIsSidebarOpen}
+        categories={categories}
+      />
 
-      {/* Visible categories list */}
-      <div
-        ref={containerRef}
-        className="flex flex-nowrap items-center"
-        onMouseEnter={() => setIsAnyHovered(true)}
-        onMouseLeave={() => setIsAnyHovered(false)}
-      >
-        {categories.slice(0, visibleCount).map((category) => (
-          <CategoryDropdown
-            key={category.id}
-            category={category}
-            isActive={activeCategory === category.slug}
-            isNavigationHovered={isAnyHovered}
-          />
-        ))}
+      <div className="relative w-full">
+        {/* Hidden categories to measure the width of the container */}
+        <div
+          ref={measureRef}
+          className="absolute opacity-0 pointer-events-none flex"
+          style={{ position: "fixed", top: -9999, left: -9999 }}
+        >
+          {categories.map((category) => (
+            <CategoryDropdown
+              key={category.id}
+              category={category}
+              isActive={activeCategory === category.slug}
+              isNavigationHovered={false}
+            />
+          ))}
+        </div>
 
-        {/* View all button */}
-        <div ref={viewAllRef} className="shrink-0">
-          <Button
-            className={cn(
-              "h-11 px-4 bg-transparent border-transparent rounded-full hover:bg-white hover:border-primary text-black",
-              isActiveCategoryHidden &&
-                !isAnyHovered &&
-                "bg-white border-primary"
-            )}
-          >
-            View All
-            <ListFilterIcon className="ml-2" />
-          </Button>
+        {/* Visible categories list */}
+        <div
+          ref={containerRef}
+          className="flex flex-nowrap items-center"
+          onMouseEnter={() => setIsAnyHovered(true)}
+          onMouseLeave={() => setIsAnyHovered(false)}
+        >
+          {categories.slice(0, visibleCount).map((category) => (
+            <CategoryDropdown
+              key={category.id}
+              category={category}
+              isActive={activeCategory === category.slug}
+              isNavigationHovered={isAnyHovered}
+            />
+          ))}
+
+          {/* View all button */}
+          <div ref={viewAllRef} className="shrink-0">
+            <Button
+              className={cn(
+                "h-11 px-4 bg-transparent border-transparent rounded-full hover:bg-white hover:border-primary text-black",
+                isActiveCategoryHidden &&
+                  !isAnyHovered &&
+                  "bg-white border-primary"
+              )}
+              onClick={() => setIsSidebarOpen(true)}
+            >
+              View All
+              <ListFilterIcon className="ml-2" />
+            </Button>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
