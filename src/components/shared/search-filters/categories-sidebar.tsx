@@ -1,32 +1,36 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Sheet,
+  SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetContent,
 } from "@/components/ui/sheet";
-import { CustomCategory } from "@/types";
+import { useTRPC } from "@/trpc/client";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Category } from "@/modules/categories/types";
 
 interface CategoriesSidebarProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  categories: CustomCategory[]; // TODO: Remove this later
 }
 
 export function CategoriesSidebar({
   open,
   onOpenChange,
-  categories,
 }: CategoriesSidebarProps) {
-  const [parentCategories, setParentCategories] = useState<
-    CustomCategory[] | null
-  >(null);
+  const trpc = useTRPC();
+  const { data: categories } = useQuery(trpc.categories.getMany.queryOptions());
 
-  const [selectedCategory, setSelectedCategory] =
-    useState<CustomCategory | null>(null);
+  const [parentCategories, setParentCategories] = useState<Category[] | null>(
+    null
+  );
+
+  const [selectedCategory, setSelectedCategory] = useState<Category | null>(
+    null
+  );
 
   // If we have parent categories, show those, otherwise show root categories
   const currentCategories = parentCategories ?? categories ?? [];
@@ -39,9 +43,9 @@ export function CategoriesSidebar({
     onOpenChange(open);
   };
 
-  const handleCategoryClick = (category: CustomCategory) => {
+  const handleCategoryClick = (category: Category) => {
     if (category.subcategories && category.subcategories.length > 0) {
-      setParentCategories(category.subcategories as CustomCategory[]);
+      setParentCategories(category.subcategories as Category[]);
       setSelectedCategory(category);
     } else {
       // This is a leaf category, so we can select it

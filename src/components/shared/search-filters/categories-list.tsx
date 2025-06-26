@@ -1,18 +1,21 @@
 "use client";
 
-import { CustomCategory } from "@/types";
-import { CategoryDropdown } from "./category-dropdown";
-import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ListFilterIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTRPC } from "@/trpc/client";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { ListFilterIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { CategoriesSidebar } from "./categories-sidebar";
+import { CategoryDropdown } from "./category-dropdown";
+import { Skeleton } from "@/components/ui/skeleton";
 
-interface CategoriesListProps {
-  categories: CustomCategory[];
-}
+export function CategoriesList() {
+  const trpc = useTRPC();
+  const { data: categories } = useSuspenseQuery(
+    trpc.categories.getMany.queryOptions()
+  );
 
-export function CategoriesList({ categories }: CategoriesListProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const viewAllRef = useRef<HTMLDivElement>(null);
@@ -28,7 +31,9 @@ export function CategoriesList({ categories }: CategoriesListProps) {
     (category) => category.slug === activeCategory
   );
   const isActiveCategoryHidden =
-    activeCategoryIndex >= visibleCount && activeCategoryIndex !== -1;
+    activeCategoryIndex &&
+    activeCategoryIndex >= visibleCount &&
+    activeCategoryIndex !== -1;
 
   useEffect(() => {
     const calculateVisibleCount = () => {
@@ -64,11 +69,7 @@ export function CategoriesList({ categories }: CategoriesListProps) {
 
   return (
     <>
-      <CategoriesSidebar
-        open={isSidebarOpen}
-        onOpenChange={setIsSidebarOpen}
-        categories={categories}
-      />
+      <CategoriesSidebar open={isSidebarOpen} onOpenChange={setIsSidebarOpen} />
 
       <div className="relative w-full">
         {/* Hidden categories to measure the width of the container */}
@@ -121,5 +122,27 @@ export function CategoriesList({ categories }: CategoriesListProps) {
         </div>
       </div>
     </>
+  );
+}
+
+export function CategoriesListSkeleton() {
+  return (
+    <div
+      className="flex flex-nowrap items-center gap-x-2"
+      style={{
+        backgroundColor: "#F5F5F5",
+      }}
+    >
+      <div className="flex flex-nowrap items-center gap-x-2 shrink-0">
+        {Array.from({ length: 15 }).map((_, index) => (
+          <Skeleton
+            key={index}
+            className="w-24 h-11 rounded-full shrink-0 bg-gray-200/70"
+          />
+        ))}
+
+        <Skeleton className="w-24 h-11 rounded-full shrink-0 bg-gray-200/70" />
+      </div>
+    </div>
   );
 }

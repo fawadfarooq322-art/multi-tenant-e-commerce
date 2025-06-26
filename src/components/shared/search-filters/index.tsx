@@ -1,18 +1,21 @@
 import { SearchInput } from "./search-input";
-import { CategoriesList } from "./categories-list";
-import { CustomCategory } from "@/types";
+import { CategoriesList, CategoriesListSkeleton } from "./categories-list";
+import { Suspense } from "react";
 
-interface SearchFiltersProps {
-  categories: CustomCategory[];
-}
-
-export function SearchFilters({ categories }: SearchFiltersProps) {
+export function SearchFilters() {
   return (
-    <div className="px-4 lg:px-12 flex flex-col border-b gap-4 w-full py-8">
-      <SearchInput categories={categories} />
+    <div
+      className="px-4 lg:px-12 flex flex-col border-b gap-4 w-full py-8"
+      style={{
+        backgroundColor: "#F5F5F5",
+      }}
+    >
+      <SearchInput />
 
       <div className="hidden lg:block">
-        <CategoriesList categories={categories} />
+        <Suspense fallback={<CategoriesListSkeleton />}>
+          <CategoriesList />
+        </Suspense>
       </div>
     </div>
   );
