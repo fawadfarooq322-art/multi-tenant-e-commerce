@@ -1,17 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { CustomCategory } from "@/types";
-import { useRef } from "react";
+
 import { useState } from "react";
+import { useRef } from "react";
 
 import { SubcategoriesMenu } from "./subcategories-menu";
 import { useDropdownPosition } from "./use-dropdown-position";
-import Link from "next/link";
+import { Category } from "@/modules/categories/types";
 
 interface CategoryDropdownProps {
-  category: CustomCategory;
+  category: Category;
   isActive: boolean;
   isNavigationHovered: boolean;
 }

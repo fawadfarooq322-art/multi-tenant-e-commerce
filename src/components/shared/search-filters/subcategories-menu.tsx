@@ -1,8 +1,8 @@
-import { CustomCategory } from "@/types";
 import Link from "next/link";
+import { Category } from "@/modules/categories/types";
 
 interface SubcategoriesMenuProps {
-  category: CustomCategory;
+  category: Category;
   isOpen: boolean;
   position: { top: number; left: number };
 }
