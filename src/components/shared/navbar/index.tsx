@@ -1,6 +1,5 @@
 "use client";
 
-import { Poppins } from "next/font/google";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -10,11 +9,6 @@ import { Button } from "@/components/ui/button";
 import { MobileSidebar } from "./mobile-sidebar";
 import { useState } from "react";
 import { MenuIcon } from "lucide-react";
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 const navbarItems = [
   {
@@ -55,7 +49,7 @@ export function Navbar() {
       <nav className="h-20 bg-white flex justify-between font-medium border-b">
         <div className="flex items-center gap-x-4">
           <Link href="/" className="pl-6">
-            <span className={cn("text-5xl font-semibold", poppins.className)}>
+            <span className={cn("text-5xl font-semibold font-poppins")}>
               Funroad
             </span>
           </Link>
@@ -74,16 +68,21 @@ export function Navbar() {
         </div>
 
         <div className="hidden lg:flex">
-          <Button
-            variant={"secondary"}
-            className="border-l border-r-0 border-t-0 border-b-0 rounded-none bg-white hover:bg-pink-400 transition-colors text-lg px-12 h-full"
+          <Link
+            prefetch
+            href="/sign-in"
+            className="border-l border-r-0 border-t-0 border-b-0 rounded-none bg-white hover:bg-pink-400 transition-colors text-lg px-12 h-full flex items-center justify-center"
           >
-            <Link href="/sign-in">Login</Link>
-          </Button>
+            Login
+          </Link>
 
-          <Button className="border-l border-r-0 border-t-0 border-b-0 rounded-none bg-black text-white hover:bg-pink-400 hover:text-black transition-colors text-lg px-12 h-full">
-            <Link href="/sign-up">Start selling</Link>
-          </Button>
+          <Link
+            prefetch
+            href="/sign-up"
+            className="border-l border-r-0 border-t-0 border-b-0 rounded-none bg-black text-white hover:bg-pink-400 hover:text-black transition-colors text-lg px-12 h-full flex items-center justify-center"
+          >
+            Start selling
+          </Link>
         </div>
 
         <div className="flex items-center justify-center lg:hidden">
