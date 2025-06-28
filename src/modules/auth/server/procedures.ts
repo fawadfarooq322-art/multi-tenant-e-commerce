@@ -1,0 +1,95 @@
+import { baseProcedure, createTRPCRouter } from "@/trpc/init";
+import { TRPCError } from "@trpc/server";
+
+import { loginSchema, registerSchema } from "../schemas";
+import { setAuthCookie } from "../utils";
+import { AUTH_COOKIE_NAME } from "../constants";
+
+import { cookies as getCookies, headers as getHeaders } from "next/headers";
+
+export const authRouter = createTRPCRouter({
+  register: baseProcedure
+    .input(registerSchema)
+    .mutation(async ({ ctx, input }) => {
+      const { email, password, username } = input;
+
+      const existingUser = await ctx.db.find({
+        collection: "users",
+        where: {
+          username: {
+            equals: username,
+          },
+        },
+      });
+
+      if (existingUser.docs.length > 0) {
+        throw new TRPCError({
+          code: "CONFLICT",
+          message: "Username already exists",
+        });
+      }
+
+      await ctx.db.create({
+        collection: "users",
+        data: {
+          username,
+          email,
+          password, // Password is automatically hashed by Payload
+        },
+      });
+
+      const data = await ctx.db.login({
+        collection: "users",
+        data: {
+          email,
+          password,
+        },
+      });
+
+      if (!data.token) {
+        throw new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "Invalid email or password",
+        });
+      }
+
+      await setAuthCookie(data.token);
+
+      return data;
+    }),
+
+  login: baseProcedure.input(loginSchema).mutation(async ({ ctx, input }) => {
+    const { email, password } = input;
+
+    const data = await ctx.db.login({
+      collection: "users",
+      data: {
+        email,
+        password,
+      },
+    });
+
+    if (!data.token) {
+      throw new TRPCError({
+        code: "UNAUTHORIZED",
+        message: "Invalid email or password",
+      });
+    }
+
+    await setAuthCookie(data.token);
+
+    return data;
+  }),
+
+  logout: baseProcedure.mutation(async () => {
+    const cookies = await getCookies();
+    cookies.delete(AUTH_COOKIE_NAME);
+  }),
+
+  session: baseProcedure.query(async ({ ctx }) => {
+    const headers = await getHeaders();
+    const session = await ctx.db.auth({ headers });
+
+    return session;
+  }),
+});
