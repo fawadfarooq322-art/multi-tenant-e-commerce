@@ -13,7 +13,7 @@ export const authRouter = createTRPCRouter({
     .mutation(async ({ ctx, input }) => {
       const { email, password, username } = input;
 
-      const existingUser = await ctx.db.find({
+      let existingUser = await ctx.db.find({
         collection: "users",
         where: {
           username: {
@@ -24,8 +24,24 @@ export const authRouter = createTRPCRouter({
 
       if (existingUser.docs.length > 0) {
         throw new TRPCError({
-          code: "CONFLICT",
+          code: "BAD_REQUEST",
           message: "Username already exists",
+        });
+      }
+
+      existingUser = await ctx.db.find({
+        collection: "users",
+        where: {
+          email: {
+            equals: email,
+          },
+        },
+      });
+
+      if (existingUser.docs.length > 0) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Email already exists",
         });
       }
 
