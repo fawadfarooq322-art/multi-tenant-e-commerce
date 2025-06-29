@@ -3,9 +3,8 @@ import { TRPCError } from "@trpc/server";
 
 import { loginSchema, registerSchema } from "../schemas";
 import { setAuthCookie } from "../utils";
-import { AUTH_COOKIE_NAME } from "../constants";
 
-import { cookies as getCookies, headers as getHeaders } from "next/headers";
+import { headers as getHeaders } from "next/headers";
 
 export const authRouter = createTRPCRouter({
   register: baseProcedure
@@ -69,7 +68,10 @@ export const authRouter = createTRPCRouter({
         });
       }
 
-      await setAuthCookie(data.token);
+      await setAuthCookie({
+        prefix: ctx.db.config.cookiePrefix,
+        value: data.token,
+      });
 
       return data;
     }),
@@ -92,14 +94,12 @@ export const authRouter = createTRPCRouter({
       });
     }
 
-    await setAuthCookie(data.token);
+    await setAuthCookie({
+      prefix: ctx.db.config.cookiePrefix,
+      value: data.token,
+    });
 
     return data;
-  }),
-
-  logout: baseProcedure.mutation(async () => {
-    const cookies = await getCookies();
-    cookies.delete(AUTH_COOKIE_NAME);
   }),
 
   session: baseProcedure.query(async ({ ctx }) => {
