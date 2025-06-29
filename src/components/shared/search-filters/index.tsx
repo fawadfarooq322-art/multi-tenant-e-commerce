@@ -1,5 +1,8 @@
 import { SearchInput } from "./search-input";
-import { CategoriesList, CategoriesListSkeleton } from "./categories-list";
+import {
+  CategoriesList,
+  CategoriesListSkeleton,
+} from "../../../modules/categories/ui/components/categories-list";
 import { Suspense } from "react";
 
 export function SearchFilters() {

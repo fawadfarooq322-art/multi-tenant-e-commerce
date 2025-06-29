@@ -3,7 +3,7 @@
 import { Input } from "@/components/ui/input";
 import { BookmarkCheckIcon, ListFilterIcon, SearchIcon } from "lucide-react";
 import { useState } from "react";
-import { CategoriesSidebar } from "./categories-sidebar";
+import { CategoriesSidebar } from "../../../modules/categories/ui/components/categories-sidebar";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/modules/auth/hooks/use-session";
 import Link from "next/link";

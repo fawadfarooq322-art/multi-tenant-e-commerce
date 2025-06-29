@@ -8,7 +8,7 @@ import { useState } from "react";
 import { useRef } from "react";
 
 import { SubcategoriesMenu } from "./subcategories-menu";
-import { useDropdownPosition } from "./use-dropdown-position";
+import { useDropdownPosition } from "../../hooks/use-dropdown-position";
 import { Category } from "@/modules/categories/types";
 
 interface CategoryDropdownProps {
