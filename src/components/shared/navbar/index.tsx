@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { MobileSidebar } from "./mobile-sidebar";
 import { useState } from "react";
 import { MenuIcon } from "lucide-react";
+import { useSession } from "@/modules/auth/hooks/use-session";
 
 const navbarItems = [
   {
@@ -37,6 +38,8 @@ export function Navbar() {
   const pathname = usePathname();
 
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+
+  const { data: session } = useSession();
 
   return (
     <>
@@ -67,23 +70,35 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden lg:flex">
-          <Link
-            prefetch
-            href="/sign-in"
-            className="border-l border-r-0 border-t-0 border-b-0 rounded-none bg-white hover:bg-pink-400 transition-colors text-lg px-12 h-full flex items-center justify-center"
-          >
-            Login
-          </Link>
+        {session?.user ? (
+          <div className="hidden lg:flex">
+            <Link
+              prefetch
+              href="/admin"
+              className="border-l border-r-0 border-t-0 border-b-0 rounded-none bg-black text-white hover:bg-pink-400 hover:text-black transition-colors text-lg px-12 h-full flex items-center justify-center"
+            >
+              Dashboard
+            </Link>
+          </div>
+        ) : (
+          <div className="hidden lg:flex">
+            <Link
+              prefetch
+              href="/sign-in"
+              className="border-l border-r-0 border-t-0 border-b-0 rounded-none bg-white hover:bg-pink-400 transition-colors text-lg px-12 h-full flex items-center justify-center"
+            >
+              Login
+            </Link>
 
-          <Link
-            prefetch
-            href="/sign-up"
-            className="border-l border-r-0 border-t-0 border-b-0 rounded-none bg-black text-white hover:bg-pink-400 hover:text-black transition-colors text-lg px-12 h-full flex items-center justify-center"
-          >
-            Start selling
-          </Link>
-        </div>
+            <Link
+              prefetch
+              href="/sign-up"
+              className="border-l border-r-0 border-t-0 border-b-0 rounded-none bg-black text-white hover:bg-pink-400 hover:text-black transition-colors text-lg px-12 h-full flex items-center justify-center"
+            >
+              Start selling
+            </Link>
+          </div>
+        )}
 
         <div className="flex items-center justify-center lg:hidden">
           <Button
