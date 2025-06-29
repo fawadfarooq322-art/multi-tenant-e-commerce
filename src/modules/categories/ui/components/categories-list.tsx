@@ -9,8 +9,11 @@ import { useEffect, useRef, useState } from "react";
 import { CategoriesSidebar } from "./categories-sidebar";
 import { CategoryDropdown } from "./category-dropdown";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useParams } from "next/navigation";
 
 export function CategoriesList() {
+  const params = useParams();
+
   const trpc = useTRPC();
   const { data: categories } = useSuspenseQuery(
     trpc.categories.getMany.queryOptions()
@@ -24,7 +27,7 @@ export function CategoriesList() {
   const [isAnyHovered, setIsAnyHovered] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  const activeCategory = "all";
+  const activeCategory = params.category || "all";
 
   // Logic to highlight the view all button if the currently selected category isn't visible in the container
   const activeCategoryIndex = categories.findIndex(
