@@ -18,7 +18,7 @@ import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useTRPC } from "@/trpc/client";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
@@ -29,6 +29,8 @@ export function SignUpView() {
   const { mutate: register, isPending } = useMutation(
     trpc.auth.register.mutationOptions()
   );
+
+  const queryClient = useQueryClient();
 
   const form = useForm<z.infer<typeof registerSchema>>({
     mode: "all",
@@ -48,7 +50,8 @@ export function SignUpView() {
 
   const onSubmit = (data: z.infer<typeof registerSchema>) => {
     register(data, {
-      onSuccess: () => {
+      onSuccess: async () => {
+        await queryClient.invalidateQueries(trpc.auth.session.queryFilter());
         router.push("/");
       },
       onError: (error) => {

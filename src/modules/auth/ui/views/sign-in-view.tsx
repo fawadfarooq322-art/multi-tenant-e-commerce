@@ -12,7 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useTRPC } from "@/trpc/client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -28,6 +28,8 @@ export function SignInView() {
     trpc.auth.login.mutationOptions()
   );
 
+  const queryClient = useQueryClient();
+
   const form = useForm<z.infer<typeof loginSchema>>({
     mode: "all",
     resolver: zodResolver(loginSchema),
@@ -39,7 +41,8 @@ export function SignInView() {
 
   const onSubmit = (data: z.infer<typeof loginSchema>) => {
     login(data, {
-      onSuccess: () => {
+      onSuccess: async () => {
+        await queryClient.invalidateQueries(trpc.auth.session.queryFilter());
         router.push("/");
       },
       onError: (error) => {
