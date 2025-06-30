@@ -1,6 +1,9 @@
 import { Navbar } from "@/components/shared/navbar";
 import { Footer } from "@/components/shared/footer";
-import { SearchFilters } from "@/components/shared/search-filters";
+import {
+  SearchFilters,
+  SearchFiltersSkeleton,
+} from "@/components/shared/search-filters";
 import { getQueryClient, trpc } from "@/trpc/server";
 import { Suspense } from "react";
 
@@ -16,7 +19,7 @@ export default async function HomeLayout({
     <div className="flex flex-col min-h-screen">
       <Navbar />
 
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<SearchFiltersSkeleton />}>
         <SearchFilters />
       </Suspense>
 
