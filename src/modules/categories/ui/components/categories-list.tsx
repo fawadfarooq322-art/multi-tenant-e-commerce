@@ -1,23 +1,19 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import { useTRPC } from "@/trpc/client";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { ListFilterIcon } from "lucide-react";
+import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Category } from "../../types";
 import { CategoriesSidebar } from "./categories-sidebar";
 import { CategoryDropdown } from "./category-dropdown";
-import { Skeleton } from "@/components/ui/skeleton";
-import { useParams } from "next/navigation";
 
-export function CategoriesList() {
+interface CategoriesListProps {
+  categories: Category[];
+}
+
+export function CategoriesList({ categories }: CategoriesListProps) {
   const params = useParams();
-
-  const trpc = useTRPC();
-  const { data: categories } = useSuspenseQuery(
-    trpc.categories.getMany.queryOptions()
-  );
 
   const containerRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
@@ -110,6 +106,7 @@ export function CategoriesList() {
           {/* View all button */}
           <div ref={viewAllRef} className="shrink-0">
             <Button
+              variant={"elevated"}
               className={cn(
                 "h-11 px-4 bg-transparent border-transparent rounded-full hover:bg-white hover:border-primary text-black",
                 isActiveCategoryHidden &&
@@ -130,14 +127,9 @@ export function CategoriesList() {
 
 export function CategoriesListSkeleton() {
   return (
-    <div
-      className="flex flex-nowrap items-center gap-x-2"
-      style={{
-        backgroundColor: "#F5F5F5",
-      }}
-    >
+    <div className="flex flex-nowrap items-center gap-x-2">
       <div className="flex flex-nowrap items-center gap-x-2 shrink-0">
-        {Array.from({ length: 15 }).map((_, index) => (
+        {Array.from({ length: 10 }).map((_, index) => (
           <Skeleton
             key={index}
             className="w-24 h-11 rounded-full shrink-0 bg-gray-200/70"
