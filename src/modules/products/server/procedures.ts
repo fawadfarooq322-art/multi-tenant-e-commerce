@@ -39,11 +39,11 @@ export const productsRouter = createTRPCRouter({
           subcategorySlugs = parentCategory.subcategories.map(
             (subcategory) => subcategory.slug
           );
-        }
 
-        where["category.slug"] = {
-          in: [parentCategory.slug, ...subcategorySlugs],
-        };
+          where["category.slug"] = {
+            in: [parentCategory.slug, ...subcategorySlugs],
+          };
+        }
       }
 
       const products = await ctx.db.find({

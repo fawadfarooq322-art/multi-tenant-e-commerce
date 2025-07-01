@@ -20,7 +20,6 @@ export const categoriesRouter = createTRPCRouter({
       subcategories: (category.subcategories?.docs ?? []).map((subcategory) => {
         return {
           ...(subcategory as Category),
-          subcategories: undefined,
         };
       }),
     }));
