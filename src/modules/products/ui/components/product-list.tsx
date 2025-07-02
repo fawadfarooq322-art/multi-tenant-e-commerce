@@ -15,9 +15,17 @@ export function ProductList({ category }: Props) {
     })
   );
 
-  return <div>{JSON.stringify(products, null, 2)}</div>;
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
+      {products.docs.map((product) => (
+        <div key={product.id} className="border rounded-md bg-white p-4">
+          <h1 className="text-xl font-medium">{product.name}</h1>
+          <p>{product.price}</p>
+        </div>
+      ))}
+    </div>
+  );
 }
-
 
 export function ProductListSkeleton() {
   return <div>Loading...</div>;
