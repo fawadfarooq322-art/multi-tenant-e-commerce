@@ -94,6 +94,7 @@ export function CategoriesList({ categories }: CategoriesListProps) {
           onMouseEnter={() => setIsAnyHovered(true)}
           onMouseLeave={() => setIsAnyHovered(false)}
         >
+          {/* TODO: Hardcode "All" category here */}
           {categories.slice(0, visibleCount).map((category) => (
             <CategoryDropdown
               key={category.id}
