@@ -1,6 +1,6 @@
 import { baseProcedure, createTRPCRouter } from "@/trpc/init";
 import { getProductsSchema } from "../schemas";
-import { Where } from "payload";
+import { Sort, Where } from "payload";
 import { Category } from "@/modules/categories/types";
 
 export const productsRouter = createTRPCRouter({
@@ -8,6 +8,7 @@ export const productsRouter = createTRPCRouter({
     .input(getProductsSchema)
     .query(async ({ ctx, input }) => {
       const where: Where = {};
+      const sort: Sort = input.sort;
 
       if (input.minPrice && input.maxPrice) {
         where["price"] = {
@@ -61,10 +62,17 @@ export const productsRouter = createTRPCRouter({
         }
       }
 
+      if (input.tags && input.tags.length > 0) {
+        where["tags.id"] = {
+          in: input.tags,
+        };
+      }
+
       const products = await ctx.db.find({
         collection: "products",
         depth: 1, // Populate category and image
         where,
+        sort,
       });
 
       return products;
