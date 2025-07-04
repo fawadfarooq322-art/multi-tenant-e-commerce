@@ -2,16 +2,23 @@
 
 import { useTRPC } from "@/trpc/client";
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { useProductFilters } from "../../hooks/use-product-filters";
+import { useProductSortOptions } from "../../hooks/use-product-sort";
 
 interface Props {
   category: string;
 }
 
 export function ProductList({ category }: Props) {
+  const [filters] = useProductFilters();
+  const [sortOptions] = useProductSortOptions();
+
   const trpc = useTRPC();
   const { data: products } = useSuspenseQuery(
     trpc.products.getMany.queryOptions({
       category,
+      ...filters,
+      sort: sortOptions.sort,
     })
   );
 
