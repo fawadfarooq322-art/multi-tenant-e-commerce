@@ -2,6 +2,7 @@ import { baseProcedure, createTRPCRouter } from "@/trpc/init";
 import { getProductsSchema } from "../schemas";
 import { Sort, Where } from "payload";
 import { Category } from "@/modules/categories/types";
+import { Media } from "@/payload-types";
 
 export const productsRouter = createTRPCRouter({
   getMany: baseProcedure
@@ -73,8 +74,22 @@ export const productsRouter = createTRPCRouter({
         depth: 1, // Populate category and image
         where,
         sort,
+        limit: input.limit,
+        page: input.cursor,
       });
 
-      return products;
+      return {
+        ...products,
+        docs: products.docs.map((product) => ({
+          ...product,
+          image: product.image as Media | null,
+          author: {
+            username: "Hammad",
+            imageUrl: null,
+          },
+          reviewRating: 4.5,
+          reviewCount: 10,
+        })),
+      };
     }),
 });

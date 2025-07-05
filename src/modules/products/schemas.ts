@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { SORT_OPTIONS } from "./constants";
+import { paginationSchema } from "@/schemas";
 
-export const getProductsSchema = z.object({
+export const getProductsSchema = paginationSchema.extend({
   category: z.string().optional().nullable(),
   minPrice: z.string().optional().nullable(),
   maxPrice: z.string().optional().nullable(),
