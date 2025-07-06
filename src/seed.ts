@@ -137,8 +137,50 @@ const categories = [
   },
 ];
 
+const tags = [
+  {
+    name: "New",
+  },
+  {
+    name: "Best Seller",
+  },
+  {
+    name: "Featured",
+  },
+  {
+    name: "Trending",
+  },
+  {
+    name: "Popular",
+  },
+  {
+    name: "Limited Edition",
+  },
+  {
+    name: "On Sale",
+  },
+  {
+    name: "Back in Stock",
+  },
+
+  {
+    name: "Pre-order",
+  },
+];
+
 async function seed() {
   const payload = await getPayload({ config });
+
+  // Create super admin user
+  await payload.create({
+    collection: "users",
+    data: {
+      email: "admin@funroad.com",
+      username: "admin",
+      password: "admin",
+      roles: ["super-admin"],
+    },
+  });
 
   console.log("Seeding categories...");
 
@@ -166,6 +208,19 @@ async function seed() {
   }
 
   console.log("Categories seeded successfully");
+
+  console.log("Seeding tags...");
+
+  for (const tag of tags) {
+    await payload.create({
+      collection: "tags",
+      data: {
+        name: tag.name,
+      },
+    });
+  }
+
+  console.log("Tags seeded successfully");
 }
 
 seed().then(() => {
