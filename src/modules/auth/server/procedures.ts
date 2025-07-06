@@ -44,12 +44,22 @@ export const authRouter = createTRPCRouter({
         });
       }
 
+      const tenant = await ctx.db.create({
+        collection: "tenants",
+        data: {
+          name: username,
+          slug: username,
+          stripeAccountId: "test",
+        },
+      });
+
       await ctx.db.create({
         collection: "users",
         data: {
           username,
           email,
           password, // Password is automatically hashed by Payload
+          tenants: [{ tenant: tenant.id }],
         },
       });
 
