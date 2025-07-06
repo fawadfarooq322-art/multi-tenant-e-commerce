@@ -19,8 +19,8 @@ export default async function Page({ params, searchParams }: Props) {
   const sortOptions = await loadProductSortOptions(searchParams);
 
   const queryClient = getQueryClient();
-  void queryClient.prefetchQuery(
-    trpc.products.getMany.queryOptions({
+  void queryClient.prefetchInfiniteQuery(
+    trpc.products.getMany.infiniteQueryOptions({
       category,
       ...filters,
       sort: sortOptions.sort,
