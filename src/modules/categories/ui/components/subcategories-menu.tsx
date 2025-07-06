@@ -4,23 +4,18 @@ import { Category } from "@/modules/categories/types";
 interface SubcategoriesMenuProps {
   category: Category;
   isOpen: boolean;
-  position: { top: number; left: number };
 }
 
 export function SubcategoriesMenu({
   category,
   isOpen,
-  position,
 }: SubcategoriesMenuProps) {
   if (!isOpen || !category.subcategories?.length) return null;
 
   const backgroundColor = category.color || "#F5F5F5";
 
   return (
-    <div
-      className="fixed z-100"
-      style={{ top: position.top, left: position.left }}
-    >
+    <div className="absolute z-100" style={{ top: "100%", left: 0 }}>
       {/* Invisible bridge to maintain hover state */}
       <div className="h-3 w-60" />
 

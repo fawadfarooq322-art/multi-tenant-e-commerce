@@ -8,7 +8,6 @@ import { useState } from "react";
 import { useRef } from "react";
 
 import { SubcategoriesMenu } from "./subcategories-menu";
-import { useDropdownPosition } from "../../hooks/use-dropdown-position";
 import { Category } from "@/modules/categories/types";
 
 interface CategoryDropdownProps {
@@ -24,9 +23,6 @@ export function CategoryDropdown({
 }: CategoryDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const { getDropdownPosition } = useDropdownPosition(dropdownRef);
-  const dropdownPosition = getDropdownPosition();
 
   const handleMouseEnter = () => {
     if (category.subcategories?.length) {
@@ -72,11 +68,7 @@ export function CategoryDropdown({
         ) : null}
       </div>
 
-      <SubcategoriesMenu
-        category={category}
-        isOpen={isOpen}
-        position={dropdownPosition}
-      />
+      <SubcategoriesMenu category={category} isOpen={isOpen} />
     </div>
   );
 }
