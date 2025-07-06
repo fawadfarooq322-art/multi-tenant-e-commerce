@@ -14,7 +14,7 @@ import { useProductSortOptions } from "../../hooks/use-product-sort";
 import { DEFAULT_LIMIT } from "@/constants";
 
 interface Props {
-  category: string;
+  category?: string;
 }
 
 export function ProductList({ category }: Props) {
