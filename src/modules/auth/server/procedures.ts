@@ -49,7 +49,7 @@ export const authRouter = createTRPCRouter({
         data: {
           name: username,
           slug: username,
-          stripeAccountId: "test",
+          stripeAccountId: crypto.randomUUID(), // Generate a random stripe account id
         },
       });
 
