@@ -25,18 +25,18 @@ export function ProductCard({ product }: Props) {
 
           {/* TODO: Redirect to user's store */}
           <div className="flex items-center gap-x-2">
-            {product.author.imageUrl && (
+            {product.tenant.image?.url && (
               <Image
-                src={product.author.imageUrl}
-                alt={product.author.username}
-                width={16}
-                height={16}
-                className="rounded-full border shrink-0 size-4"
+                src={product.tenant.image.url}
+                alt={product.tenant.name}
+                width={20}
+                height={20}
+                className="rounded-full border shrink-0 size-5"
               />
             )}
 
             <p className="text-sm underline font-medium">
-              {product.author.username}
+              {product.tenant.name}
             </p>
           </div>
 

@@ -15,9 +15,10 @@ import { DEFAULT_LIMIT } from "@/constants";
 
 interface Props {
   category?: string;
+  tenantSlug?: string;
 }
 
-export function ProductList({ category }: Props) {
+export function ProductList({ category, tenantSlug }: Props) {
   const [filters] = useProductFilters();
   const [sortOptions] = useProductSortOptions();
 
@@ -31,6 +32,7 @@ export function ProductList({ category }: Props) {
     trpc.products.getMany.infiniteQueryOptions(
       {
         category,
+        tenantSlug,
         ...filters,
         sort: sortOptions.sort,
       },
