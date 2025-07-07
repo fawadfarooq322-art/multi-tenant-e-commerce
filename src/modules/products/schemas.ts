@@ -10,4 +10,5 @@ export const getProductsSchema = paginationSchema.extend({
   sort: z
     .enum(SORT_OPTIONS.map((option) => option.value) as [string, ...string[]])
     .default(SORT_OPTIONS[0].value),
+  tenantSlug: z.string().optional().nullable(),
 });
