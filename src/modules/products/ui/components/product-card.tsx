@@ -4,6 +4,7 @@ import Image from "next/image";
 import { StarIcon } from "lucide-react";
 import { getTenantUrl } from "@/modules/tenants/utils";
 import { useRouter } from "next/navigation";
+import { formatPrice } from "@/modules/products/utils";
 
 interface Props {
   product: Product;
@@ -19,7 +20,7 @@ export function ProductCard({ product }: Props) {
     router.push(getTenantUrl(product.tenant.slug));
   };
   return (
-    <Link href={`/products/${product.id}`}>
+    <Link href={`${getTenantUrl(product.tenant.slug)}/products/${product.id}`}>
       <div className="hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-shadow duration-300 bg-white rounded-md border overflow-hidden h-full flex flex-col">
         <div className="relative aspect-square">
           <Image
@@ -48,9 +49,7 @@ export function ProductCard({ product }: Props) {
               />
             )}
 
-            <p className="text-sm font-medium">
-              {product.tenant.slug}
-            </p>
+            <p className="text-sm font-medium">{product.tenant.slug}</p>
           </div>
 
           {product.reviewCount > 0 && (
@@ -65,13 +64,7 @@ export function ProductCard({ product }: Props) {
 
         <div className="p-4">
           <div className="relative px-2 py-1 border bg-pink-400 w-fit">
-            <p className="text-sm font-medium">
-              {new Intl.NumberFormat("en-US", {
-                style: "currency",
-                currency: "USD",
-                maximumFractionDigits: 0,
-              }).format(product.price)}
-            </p>
+            <p className="text-sm font-medium">{formatPrice(product.price)}</p>
           </div>
         </div>
       </div>
