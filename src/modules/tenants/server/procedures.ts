@@ -1,11 +1,13 @@
 import { baseProcedure, createTRPCRouter } from "@/trpc/init";
 import { getTenantSchema } from "../schemas";
 import { TRPCError } from "@trpc/server";
+import { Media, Tenant } from "@/payload-types";
 
 export const tenantsRouter = createTRPCRouter({
   getOne: baseProcedure.input(getTenantSchema).query(async ({ ctx, input }) => {
     const tenantsData = await ctx.db.find({
       collection: "tenants",
+      depth: 1,
       where: {
         slug: {
           equals: input.slug,
@@ -22,6 +24,6 @@ export const tenantsRouter = createTRPCRouter({
       });
     }
 
-    return tenantsData.docs[0];
+    return tenantsData.docs[0] as Tenant & { image: Media | null };
   }),
 });
