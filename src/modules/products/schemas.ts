@@ -12,3 +12,7 @@ export const getProductsSchema = paginationSchema.extend({
     .default(SORT_OPTIONS[0].value),
   tenantSlug: z.string().optional().nullable(),
 });
+
+export const getProductByIdSchema = z.object({
+  id: z.string(),
+});

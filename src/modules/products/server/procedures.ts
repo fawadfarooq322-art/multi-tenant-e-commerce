@@ -1,5 +1,5 @@
 import { baseProcedure, createTRPCRouter } from "@/trpc/init";
-import { getProductsSchema } from "../schemas";
+import { getProductByIdSchema, getProductsSchema } from "../schemas";
 import { Sort, Where } from "payload";
 import { Category } from "@/modules/categories/types";
 import { Media, Tenant } from "@/payload-types";
@@ -93,6 +93,22 @@ export const productsRouter = createTRPCRouter({
           reviewRating: 4.5,
           reviewCount: 10,
         })),
+      };
+    }),
+
+  getOne: baseProcedure
+    .input(getProductByIdSchema)
+    .query(async ({ ctx, input }) => {
+      const product = await ctx.db.findByID({
+        collection: "products",
+        id: input.id,
+        depth: 2,
+      });
+
+      return {
+        ...product,
+        image: product.image as Media | null,
+        tenant: product.tenant as Tenant & { image: Media | null },
       };
     }),
 });
