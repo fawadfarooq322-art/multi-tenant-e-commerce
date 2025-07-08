@@ -2,12 +2,22 @@ import { Product } from "@/modules/products/types";
 import Link from "next/link";
 import Image from "next/image";
 import { StarIcon } from "lucide-react";
+import { getTenantUrl } from "@/modules/tenants/utils";
+import { useRouter } from "next/navigation";
 
 interface Props {
   product: Product;
 }
 
 export function ProductCard({ product }: Props) {
+  const router = useRouter();
+
+  const handleTenantClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    router.push(getTenantUrl(product.tenant.slug));
+  };
   return (
     <Link href={`/products/${product.id}`}>
       <div className="hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-shadow duration-300 bg-white rounded-md border overflow-hidden h-full flex flex-col">
@@ -24,19 +34,22 @@ export function ProductCard({ product }: Props) {
           <p className="text-lg font-medium line-clamp-4">{product.name}</p>
 
           {/* TODO: Redirect to user's store */}
-          <div className="flex items-center gap-x-2">
+          <div
+            className="flex items-center gap-x-2 hover:underline"
+            onClick={handleTenantClick}
+          >
             {product.tenant.image?.url && (
               <Image
                 src={product.tenant.image.url}
-                alt={product.tenant.name}
+                alt={product.tenant.slug}
                 width={20}
                 height={20}
                 className="rounded-full border shrink-0 size-5"
               />
             )}
 
-            <p className="text-sm underline font-medium">
-              {product.tenant.name}
+            <p className="text-sm font-medium">
+              {product.tenant.slug}
             </p>
           </div>
 

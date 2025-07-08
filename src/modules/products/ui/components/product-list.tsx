@@ -12,6 +12,8 @@ import { useProductFilters } from "../../hooks/use-product-filters";
 import { useProductSortOptions } from "../../hooks/use-product-sort";
 
 import { DEFAULT_LIMIT } from "@/constants";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 interface Props {
   category?: string;
@@ -43,6 +45,9 @@ export function ProductList({ category, tenantSlug }: Props) {
     )
   );
 
+  const pathname = usePathname();
+  const isTenantPage = pathname.includes("/tenants/");
+
   const flattenedProducts = products.pages.flatMap((page) => page.docs);
 
   if (flattenedProducts.length === 0) {
@@ -56,7 +61,12 @@ export function ProductList({ category, tenantSlug }: Props) {
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
+      <div
+        className={cn(
+          "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4",
+          isTenantPage && "lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-3"
+        )}
+      >
         {flattenedProducts.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
@@ -79,8 +89,16 @@ export function ProductList({ category, tenantSlug }: Props) {
 }
 
 export function ProductListSkeleton() {
+  const pathname = usePathname();
+  const isTenantPage = pathname.includes("/tenants/");
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
+    <div
+      className={cn(
+        "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4",
+        isTenantPage && "lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-3"
+      )}
+    >
       {Array.from({ length: DEFAULT_LIMIT }).map((_, index) => (
         <ProductCardSkeleton key={index} />
       ))}
