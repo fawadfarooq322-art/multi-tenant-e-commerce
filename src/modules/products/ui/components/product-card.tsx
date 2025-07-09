@@ -1,3 +1,5 @@
+// TODO: Add dynamic rating and reviews data
+
 import { Product } from "@/modules/products/types";
 import Link from "next/link";
 import Image from "next/image";
