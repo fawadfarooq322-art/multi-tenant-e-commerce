@@ -1,10 +1,23 @@
 "use client";
 
+import { Skeleton } from "@/components/ui/skeleton";
 import { useTRPC } from "@/trpc/client";
 import { useQuery } from "@tanstack/react-query";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { getTenantUrl } from "../../utils";
+
+const CheckoutButton = dynamic(
+  () =>
+    import("@/modules/checkout/ui/components/checkout-button").then(
+      (mod) => mod.CheckoutButton
+    ),
+  {
+    ssr: false,
+    loading: () => <Skeleton className="w-12 h-12" />,
+  }
+);
 
 interface Props {
   slug: string;
@@ -29,6 +42,8 @@ export function TenantNavbar({ slug }: Props) {
           )}
           <p className="text-xl">{tenant?.name}</p>
         </Link>
+
+        <CheckoutButton tenantSlug={slug} hideIfEmpty />
       </div>
     </nav>
   );
@@ -39,8 +54,7 @@ export function TenantNavbarSkeleton() {
     <nav className="h-20 border-b font-medium bg-white">
       <div className="max-w-(--breakpoint-xl) flex justify-between items-center h-full px-4 lg:px-12 mx-auto">
         <div />
-
-        {/* TODO: Add skeleton for checkout button */}
+        <Skeleton className="w-12 h-12" />
       </div>
     </nav>
   );
