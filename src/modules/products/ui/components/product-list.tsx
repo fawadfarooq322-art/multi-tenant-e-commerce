@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { InboxIcon } from "lucide-react";
 
 import { ProductCard, ProductCardSkeleton } from "./product-card";
 
@@ -14,6 +13,7 @@ import { useProductSortOptions } from "../../hooks/use-product-sort";
 import { DEFAULT_LIMIT } from "@/constants";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { NoResultsFound } from "@/components/shared/no-results-found";
 
 interface Props {
   category?: string;
@@ -51,12 +51,7 @@ export function ProductList({ category, tenantSlug }: Props) {
   const flattenedProducts = products.pages.flatMap((page) => page.docs);
 
   if (flattenedProducts.length === 0) {
-    return (
-      <div className="border border-black border-dashed flex items-center justify-center p-8 flex-col gap-y-4 bg-white w-full rounded-lg">
-        <InboxIcon />
-        <p className="font-medium">No products found</p>
-      </div>
-    );
+    return <NoResultsFound message="No products found" />;
   }
 
   return (
