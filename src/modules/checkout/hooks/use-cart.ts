@@ -31,5 +31,6 @@ export const useCart = (tenantSlug: string) => {
     isProductInCart,
     clearTenantCart,
     totalItems: productsIds.length,
+    productsIds,
   };
 };
