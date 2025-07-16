@@ -16,8 +16,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 
-// import { CartButton } from "@/modules/products/ui/components/cart-button";
-
 const CartButton = dynamic(
   () =>
     import("@/modules/products/ui/components/cart-button").then(
