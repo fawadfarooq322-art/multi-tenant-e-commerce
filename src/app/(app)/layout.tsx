@@ -30,7 +30,7 @@ export default function RootLayout({
       <body className={`${dmSans.className} ${poppins.variable} antialiased`}>
         <TRPCReactProvider>
           <NuqsAdapter>{children}</NuqsAdapter>
-          <Toaster richColors position="top-right" />
+          <Toaster richColors position="bottom-right" />
         </TRPCReactProvider>
       </body>
     </html>
