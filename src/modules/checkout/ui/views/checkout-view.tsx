@@ -1,21 +1,62 @@
 "use client";
 
 import { useTRPC } from "@/trpc/client";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useCart } from "../../hooks/use-cart";
 import { CheckoutItem } from "../components/checkout-item";
 import { CheckoutSidebar } from "../components/checkout-sidebar";
 import { NoResultsFound } from "@/components/shared/no-results-found";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+import { useCheckoutStates } from "../../hooks/use-checkout-states";
+import { useEffect } from "react";
 
 interface Props {
   tenantSlug: string;
 }
 
 export function CheckoutView({ tenantSlug }: Props) {
-  const { productsIds } = useCart(tenantSlug);
+  const { productsIds, clearCart } = useCart(tenantSlug);
 
+  const [checkoutStates, setCheckoutStates] = useCheckoutStates();
+
+  const router = useRouter();
   const trpc = useTRPC();
+
+  const { mutate: purchase, isPending } = useMutation(
+    trpc.checkout.purchase.mutationOptions({
+      onMutate: () => {
+        setCheckoutStates({
+          success: false,
+          cancel: false,
+        });
+      },
+      onSuccess: (data) => {
+        window.location.href = data.checkoutSessionUrl;
+      },
+      onError: (error) => {
+        toast.error(error.message);
+
+        if (error.data?.code === "UNAUTHORIZED") {
+          router.push("/sign-in");
+        }
+      },
+    })
+  );
+
+  useEffect(() => {
+    if (checkoutStates.success) {
+      setCheckoutStates({
+        success: false,
+        cancel: false,
+      });
+
+      clearCart();
+
+      // TODO: Invalidate library
+    }
+  }, [checkoutStates.success, setCheckoutStates, clearCart]);
 
   const { data: products, isLoading } = useQuery(
     trpc.checkout.getProducts.queryOptions({
@@ -52,9 +93,9 @@ export function CheckoutView({ tenantSlug }: Props) {
               return acc + product.price;
             }, 0) ?? 0
           }
-          onCheckout={() => {}}
+          onPurchase={() => purchase({ productIds: productsIds, tenantSlug })}
           isCanceled={false}
-          isPending={false}
+          disabled={isPending}
         />
       </div>
     </div>

@@ -1,19 +1,19 @@
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/modules/products/utils";
-import { CircleXIcon } from "lucide-react";
+import { CircleXIcon, LoaderIcon } from "lucide-react";
 
 interface Props {
   totalPrice: number;
-  onCheckout: () => void;
+  onPurchase: () => void;
   isCanceled: boolean;
-  isPending: boolean;
+  disabled: boolean;
 }
 
 export function CheckoutSidebar({
   totalPrice,
-  onCheckout,
+  onPurchase,
   isCanceled,
-  isPending,
+  disabled,
 }: Props) {
   return (
     <div className="border rounded-md bg-white flex flex-col overflow-hidden">
@@ -25,11 +25,15 @@ export function CheckoutSidebar({
       <div className="p-4">
         <Button
           variant={"elevated"}
-          disabled={isPending}
-          onClick={onCheckout}
+          disabled={disabled}
+          onClick={onPurchase}
           className="w-full text-white bg-primary hover:bg-pink-400 hover:text-primary"
         >
-          Checkout
+          {disabled ? (
+            <LoaderIcon className="size-4 animate-spin" />
+          ) : (
+            "Checkout"
+          )}
         </Button>
       </div>
 
