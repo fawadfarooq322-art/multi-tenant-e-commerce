@@ -55,8 +55,10 @@ export function CheckoutView({ tenantSlug }: Props) {
       clearCart();
 
       // TODO: Invalidate library
+
+      router.push("/products");
     }
-  }, [checkoutStates.success, setCheckoutStates, clearCart]);
+  }, [checkoutStates.success, setCheckoutStates, clearCart, router]);
 
   const { data: products, isLoading } = useQuery(
     trpc.checkout.getProducts.queryOptions({
