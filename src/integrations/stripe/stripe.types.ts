@@ -1,3 +1,5 @@
+import type Stripe from "stripe";
+
 export type StripeProductMetadata = {
   id: string;
   name: string;
@@ -7,4 +9,12 @@ export type StripeProductMetadata = {
 
 export type StripeCheckoutSessionMetadata = {
   userId: string;
+};
+
+export type ExpandedLineItem = Stripe.LineItem & {
+  price: Stripe.Price & {
+    product: Stripe.Product & {
+      metadata: StripeProductMetadata;
+    };
+  };
 };

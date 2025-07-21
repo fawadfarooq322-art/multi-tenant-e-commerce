@@ -87,16 +87,12 @@ export const checkoutRouter = createTRPCRouter({
 
       const tenant = tenantsData.docs[0];
 
-      console.log("tenant", tenant);
-
       if (!tenant) {
         throw new TRPCError({
           code: "NOT_FOUND",
           message: "Tenant not found",
         });
       }
-
-      console.log("products", products);
 
       const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] =
         products.docs.map((product) => ({
