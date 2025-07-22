@@ -4,53 +4,29 @@ import { Button } from "@/components/ui/button";
 
 import { ProductCard, ProductCardSkeleton } from "./product-card";
 
-import { useTRPC } from "@/trpc/client";
-import { useSuspenseInfiniteQuery } from "@tanstack/react-query";
-
-import { useProductFilters } from "../../hooks/use-product-filters";
-import { useProductSortOptions } from "../../hooks/use-product-sort";
-
-import { DEFAULT_LIMIT } from "@/constants";
-import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
 import { NoResultsFound } from "@/components/shared/no-results-found";
+import { DEFAULT_LIMIT } from "@/constants";
+import { cn } from "@/lib/utils";
+import { usePathname } from "next/navigation";
+import { Product } from "../../types";
 
 interface Props {
-  category?: string;
-  tenantSlug?: string;
+  products: Product[];
+  hasNextPage: boolean;
+  fetchNextPage: () => void;
+  isFetchingNextPage: boolean;
 }
 
-export function ProductList({ category, tenantSlug }: Props) {
-  const [filters] = useProductFilters();
-  const [sortOptions] = useProductSortOptions();
-
-  const trpc = useTRPC();
-  const {
-    data: products,
-    hasNextPage,
-    fetchNextPage,
-    isFetchingNextPage,
-  } = useSuspenseInfiniteQuery(
-    trpc.products.getMany.infiniteQueryOptions(
-      {
-        category,
-        tenantSlug,
-        ...filters,
-        sort: sortOptions.sort,
-      },
-      {
-        getNextPageParam: (lastPage) =>
-          lastPage.hasNextPage ? lastPage.nextPage : undefined,
-      }
-    )
-  );
-
+export function ProductList({
+  products,
+  hasNextPage,
+  fetchNextPage,
+  isFetchingNextPage,
+}: Props) {
   const pathname = usePathname();
   const isTenantPage = pathname.includes("/tenants/");
 
-  const flattenedProducts = products.pages.flatMap((page) => page.docs);
-
-  if (flattenedProducts.length === 0) {
+  if (products.length === 0) {
     return <NoResultsFound message="No products found" />;
   }
 
@@ -62,7 +38,7 @@ export function ProductList({ category, tenantSlug }: Props) {
           isTenantPage && "lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-3"
         )}
       >
-        {flattenedProducts.map((product) => (
+        {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
