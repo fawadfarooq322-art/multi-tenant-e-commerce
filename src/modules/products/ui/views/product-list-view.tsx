@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { ProductFilters } from "../components/product-filters";
-import { ProductList, ProductListSkeleton } from "../components/product-list";
+import { ProductListSkeleton } from "../components/product-list";
 import { ProductSort } from "../components/product-sort";
+import { ProductListContainer } from "../components/product-list-container";
 
 interface Props {
   category?: string;
@@ -23,7 +24,7 @@ export function ProductListView({ category, tenantSlug }: Props) {
 
         <div className="lg:col-span-4 xl:col-span-6">
           <Suspense fallback={<ProductListSkeleton />}>
-            <ProductList category={category} tenantSlug={tenantSlug} />
+            <ProductListContainer category={category} tenantSlug={tenantSlug} />
           </Suspense>
         </div>
       </div>
