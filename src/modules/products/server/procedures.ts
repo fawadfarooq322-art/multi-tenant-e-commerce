@@ -3,6 +3,9 @@ import { getProductByIdSchema, getProductsSchema } from "../schemas";
 import { Sort, Where } from "payload";
 import { Category } from "@/modules/categories/types";
 import { Media, Tenant } from "@/payload-types";
+import { TRPCError } from "@trpc/server";
+
+import { headers as getHeaders } from "next/headers";
 
 export const productsRouter = createTRPCRouter({
   getMany: baseProcedure
@@ -105,8 +108,47 @@ export const productsRouter = createTRPCRouter({
         depth: 2,
       });
 
+      if (!product) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Product not found",
+        });
+      }
+
+      const headers = await getHeaders();
+      const session = await ctx.db.auth({ headers });
+
+      let isPurchased = false;
+
+      if (session.user) {
+        const ordersData = await ctx.db.find({
+          collection: "orders",
+          limit: 1,
+          pagination: false,
+          where: {
+            and: [
+              {
+                product: {
+                  equals: input.id,
+                },
+              },
+              {
+                user: {
+                  equals: session.user.id,
+                },
+              },
+            ],
+          },
+        });
+
+        if (ordersData.docs.length > 0) {
+          isPurchased = true;
+        }
+      }
+
       return {
         ...product,
+        isPurchased,
         image: product.image as Media | null,
         tenant: product.tenant as Tenant & { image: Media | null },
       };
