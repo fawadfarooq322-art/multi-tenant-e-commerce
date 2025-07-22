@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { StarIcon } from "lucide-react";
 import { getTenantUrl } from "@/modules/tenants/utils";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { formatPrice } from "@/modules/products/utils";
 
 interface Props {
@@ -14,6 +14,9 @@ interface Props {
 
 export function ProductCard({ product }: Props) {
   const router = useRouter();
+
+  const pathname = usePathname();
+  const isLibraryPage = pathname.includes("/library");
 
   const handleTenantClick = (e: React.MouseEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -64,11 +67,17 @@ export function ProductCard({ product }: Props) {
           )}
         </div>
 
-        <div className="p-4">
-          <div className="relative px-2 py-1 border bg-pink-400 w-fit">
-            <p className="text-sm font-medium">{formatPrice(product.price)}</p>
+        {/* If the user is viewing this product in their library, it means they have purchased the product.
+        We don't want to show the price in this case. */}
+        {!isLibraryPage && (
+          <div className="p-4">
+            <div className="relative px-2 py-1 border bg-pink-400 w-fit">
+              <p className="text-sm font-medium">
+                {formatPrice(product.price)}
+              </p>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </Link>
   );
