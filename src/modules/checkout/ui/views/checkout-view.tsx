@@ -1,7 +1,7 @@
 "use client";
 
 import { useTRPC } from "@/trpc/client";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCart } from "../../hooks/use-cart";
 import { CheckoutItem } from "../components/checkout-item";
 import { CheckoutSidebar } from "../components/checkout-sidebar";
@@ -23,6 +23,7 @@ export function CheckoutView({ tenantSlug }: Props) {
 
   const router = useRouter();
   const trpc = useTRPC();
+  const queryClient = useQueryClient();
 
   const { mutate: purchase, isPending } = useMutation(
     trpc.checkout.purchase.mutationOptions({
@@ -54,11 +55,17 @@ export function CheckoutView({ tenantSlug }: Props) {
 
       clearCart();
 
-      // TODO: Invalidate library
-
+      queryClient.invalidateQueries(trpc.library.getMany.infiniteQueryFilter());
       router.push("/products");
     }
-  }, [checkoutStates.success, setCheckoutStates, clearCart, router]);
+  }, [
+    checkoutStates.success,
+    setCheckoutStates,
+    clearCart,
+    router,
+    queryClient,
+    trpc.library.getMany,
+  ]);
 
   const { data: products, isLoading } = useQuery(
     trpc.checkout.getProducts.queryOptions({
