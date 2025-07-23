@@ -24,8 +24,15 @@ export function ProductCard({ product }: Props) {
 
     router.push(getTenantUrl(product.tenant.slug));
   };
+
   return (
-    <Link href={`${getTenantUrl(product.tenant.slug)}/products/${product.id}`}>
+    <Link
+      href={
+        isLibraryPage
+          ? `/library/${product.id}`
+          : `${getTenantUrl(product.tenant.slug)}/products/${product.id}`
+      }
+    >
       <div className="hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-shadow duration-300 bg-white rounded-md border overflow-hidden h-full flex flex-col">
         <div className="relative aspect-square">
           <Image
