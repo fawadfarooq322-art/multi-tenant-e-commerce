@@ -47,5 +47,14 @@ export const Products: CollectionConfig = {
       options: ["30-day", "14-day", "7-day", "3-day", "1-day", "no-refund"],
       defaultValue: "30-day",
     },
+    {
+      name: "reviews",
+      type: "join",
+      collection: "reviews",
+      hasMany: true,
+      on: "product",
+      required: true,
+      defaultSort: [],
+    },
   ],
 };
