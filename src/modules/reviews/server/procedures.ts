@@ -74,6 +74,7 @@ export const reviewsRouter = createTRPCRouter({
       const review = await ctx.db.findByID({
         collection: "reviews",
         id: reviewId,
+        depth: 0,
       });
 
       if (!review) {

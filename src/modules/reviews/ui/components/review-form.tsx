@@ -13,6 +13,10 @@ import {
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { StarPicker } from "@/components/shared/star-picker";
+import { useTRPC } from "@/trpc/client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 
 interface Props {
   productId: string;
@@ -30,8 +34,57 @@ export function ReviewForm({ productId, initialData }: Props) {
     },
   });
 
+  const trpc = useTRPC();
+  const queryClient = useQueryClient();
+
+  const createReview = useMutation(
+    trpc.reviews.create.mutationOptions({
+      onSuccess: () => {
+        setIsPreviewMode(true);
+
+        queryClient.invalidateQueries(
+          trpc.reviews.getOne.queryFilter({
+            productId,
+          })
+        );
+      },
+      onError: (error) => {
+        toast.error(error.message || "Failed to create review");
+      },
+    })
+  );
+
+  const updateReview = useMutation(
+    trpc.reviews.update.mutationOptions({
+      onSuccess: () => {
+        setIsPreviewMode(true);
+
+        queryClient.invalidateQueries(
+          trpc.reviews.getOne.queryFilter({
+            productId,
+          })
+        );
+      },
+      onError: (error) => {
+        toast.error(error.message || "Failed to update review");
+      },
+    })
+  );
+
   const onSubmit = (data: z.infer<typeof reviewSchema>) => {
-    console.log(data);
+    if (initialData) {
+      updateReview.mutate({
+        reviewId: initialData.id,
+        rating: data.rating,
+        description: data.description,
+      });
+    } else {
+      createReview.mutate({
+        productId,
+        rating: data.rating,
+        description: data.description,
+      });
+    }
   };
 
   return (
@@ -43,6 +96,24 @@ export function ReviewForm({ productId, initialData }: Props) {
           onSubmit={form.handleSubmit(onSubmit)}
           className="flex flex-col gap-y-4"
         >
+          <FormField
+            control={form.control}
+            name="rating"
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <StarPicker
+                    value={field.value}
+                    onChange={field.onChange}
+                    disabled={isPreviewMode}
+                  />
+                </FormControl>
+
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
           <FormField
             control={form.control}
             name="description"
@@ -67,7 +138,7 @@ export function ReviewForm({ productId, initialData }: Props) {
             <Button
               type="submit"
               variant={"elevated"}
-              disabled={false}
+              disabled={createReview.isPending || updateReview.isPending}
               size={"lg"}
               className="bg-black text-white hover:bg-pink-400 hover:text-primary w-fit"
             >
