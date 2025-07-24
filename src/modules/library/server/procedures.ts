@@ -1,9 +1,9 @@
-import { Media, Tenant } from "@/payload-types";
 import { createTRPCRouter, protectedProcedure } from "@/trpc/init";
 
+import { formatProductsData } from "@/modules/products/utils";
 import { paginationSchema } from "@/schemas";
-import { z } from "zod";
 import { TRPCError } from "@trpc/server";
+import { z } from "zod";
 
 export const libraryRouter = createTRPCRouter({
   getMany: protectedProcedure
@@ -27,6 +27,7 @@ export const libraryRouter = createTRPCRouter({
 
       const products = await ctx.db.find({
         collection: "products",
+        depth: 2, // Populate category, image, tenant, tenant.image, reviews
         pagination: false,
         where: {
           id: {
@@ -35,16 +36,7 @@ export const libraryRouter = createTRPCRouter({
         },
       });
 
-      return {
-        ...products,
-        docs: products.docs.map((product) => ({
-          ...product,
-          image: product.image as Media | null,
-          tenant: product.tenant as Tenant & { image: Media | null },
-          reviewRating: 4.5,
-          reviewCount: 10,
-        })),
-      };
+      return formatProductsData(products);
     }),
 
   getOne: protectedProcedure

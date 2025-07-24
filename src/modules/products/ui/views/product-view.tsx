@@ -1,7 +1,5 @@
 "use client";
 
-// TODO: Add dynamic rating and reviews data
-
 import { StarRating } from "@/components/shared/star-rating";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -10,11 +8,12 @@ import { formatPrice } from "@/modules/products/utils";
 import { getTenantUrl } from "@/modules/tenants/utils";
 import { useTRPC } from "@/trpc/client";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { LinkIcon, StarIcon } from "lucide-react";
+import { CheckIcon, LinkIcon, StarIcon } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
+import { toast } from "sonner";
 
 const CartButton = dynamic(
   () =>
@@ -33,6 +32,8 @@ interface ProductViewProps {
 }
 
 export function ProductView({ productId, tenantSlug }: ProductViewProps) {
+  const [isCopied, setIsCopied] = useState(false);
+
   const trpc = useTRPC();
   const { data: product } = useSuspenseQuery(
     trpc.products.getOne.queryOptions({
@@ -85,16 +86,29 @@ export function ProductView({ productId, tenantSlug }: ProductViewProps) {
               </div>
 
               <div className="hidden lg:flex px-6 py-4 items-center justify-center">
-                <div className="flex items-center gap-1">
-                  <StarRating rating={3} iconClassName="size-4" />
+                <div className="flex items-center gap-2">
+                  <StarRating
+                    rating={product.reviewRating}
+                    iconClassName="size-4"
+                  />
+                  <p className="text-sm font-medium">
+                    {product.reviewCount}{" "}
+                    {product.reviewCount > 1 ? "reviews" : "review"}
+                  </p>
                 </div>
               </div>
             </div>
 
             <div className="flex lg:hidden border-b px-6 py-4 items-center justify-center">
-              <div className="flex items-center gap-1">
-                <StarRating rating={3} iconClassName="size-4" />
-                <p className="text-sm font-medium">{5} reviews</p>
+              <div className="flex items-center gap-2">
+                <StarRating
+                  rating={product.reviewRating}
+                  iconClassName="size-4"
+                />
+                <p className="text-sm font-medium">
+                  {product.reviewCount}{" "}
+                  {product.reviewCount > 1 ? "reviews" : "review"}
+                </p>
               </div>
             </div>
 
@@ -124,10 +138,18 @@ export function ProductView({ productId, tenantSlug }: ProductViewProps) {
                   <Button
                     className="size-12"
                     variant={"elevated"}
-                    onClick={() => {}}
-                    disabled={false}
+                    onClick={() => {
+                      navigator.clipboard.writeText(window.location.href);
+                      toast.success("Product link copied to clipboard");
+
+                      setIsCopied(true);
+                      setTimeout(() => {
+                        setIsCopied(false);
+                      }, 2500);
+                    }}
+                    disabled={isCopied}
                   >
-                    <LinkIcon />
+                    {isCopied ? <CheckIcon /> : <LinkIcon />}
                   </Button>
                 </div>
 
@@ -143,8 +165,11 @@ export function ProductView({ productId, tenantSlug }: ProductViewProps) {
                   <h3 className="text-xl font-medium">Ratings</h3>
                   <div className="flex items-center gap-1 font-medium">
                     <StarIcon className="size-4 fill-black" />
-                    <p>({5})</p>
-                    <p>{5} ratings</p>
+                    <p>({product.reviewCount})</p>
+                    <p>
+                      {product.reviewCount}{" "}
+                      {product.reviewCount > 1 ? "reviews" : "review"}
+                    </p>
                   </div>
                 </div>
 
@@ -154,8 +179,13 @@ export function ProductView({ productId, tenantSlug }: ProductViewProps) {
                       <div className="font-medium">
                         {stars} {stars === 1 ? "star" : "stars"}
                       </div>
-                      <Progress value={20} className="h-[1lh]" />
-                      <div className="font-medium">{20}%</div>
+                      <Progress
+                        value={product.ratingDistribution[stars]}
+                        className="h-[1lh]"
+                      />
+                      <div className="font-medium">
+                        {product.ratingDistribution[stars]}%
+                      </div>
                     </Fragment>
                   ))}
                 </div>

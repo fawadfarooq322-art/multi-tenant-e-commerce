@@ -2,10 +2,11 @@ import { baseProcedure, createTRPCRouter } from "@/trpc/init";
 import { getProductByIdSchema, getProductsSchema } from "../schemas";
 import { Sort, Where } from "payload";
 import { Category } from "@/modules/categories/types";
-import { Media, Tenant } from "@/payload-types";
+import { Media, Review, Tenant } from "@/payload-types";
 import { TRPCError } from "@trpc/server";
 
 import { headers as getHeaders } from "next/headers";
+import { formatProductsData } from "../utils";
 
 export const productsRouter = createTRPCRouter({
   getMany: baseProcedure
@@ -80,23 +81,14 @@ export const productsRouter = createTRPCRouter({
 
       const products = await ctx.db.find({
         collection: "products",
-        depth: 2, // Populate category image, tenant and tenant.image
+        depth: 2, // Populate category, image, tenant, tenant.image, reviews
         where,
         sort,
         limit: input.limit,
         page: input.cursor,
       });
 
-      return {
-        ...products,
-        docs: products.docs.map((product) => ({
-          ...product,
-          image: product.image as Media | null,
-          tenant: product.tenant as Tenant & { image: Media | null },
-          reviewRating: 4.5,
-          reviewCount: 10,
-        })),
-      };
+      return formatProductsData(products);
     }),
 
   getOne: baseProcedure
@@ -146,11 +138,43 @@ export const productsRouter = createTRPCRouter({
         }
       }
 
+      const reviews = (product.reviews.docs || []) as Review[];
+      const reviewCount = reviews.length;
+
+      const averageRating =
+        reviews.reduce((acc, review) => acc + review.rating, 0) / reviewCount ||
+        0;
+
+      const ratingDistribution: Record<number, number> = {
+        5: 0,
+        4: 0,
+        3: 0,
+        2: 0,
+        1: 0,
+      };
+
+      if (reviewCount > 0) {
+        reviews.forEach((review) => {
+          const rating = review.rating;
+          ratingDistribution[rating] = (ratingDistribution[rating] || 0) + 1;
+        });
+
+        Object.keys(ratingDistribution).forEach((key) => {
+          const rating = Number(key);
+          const count = ratingDistribution[rating] || 0;
+
+          ratingDistribution[rating] = Math.round((count / reviewCount) * 100);
+        });
+      }
+
       return {
         ...product,
         isPurchased,
         image: product.image as Media | null,
         tenant: product.tenant as Tenant & { image: Media | null },
+        reviewRating: averageRating,
+        reviewCount,
+        ratingDistribution,
       };
     }),
 });
