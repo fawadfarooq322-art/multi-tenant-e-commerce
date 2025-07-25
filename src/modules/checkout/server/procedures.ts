@@ -31,6 +31,9 @@ export const checkoutRouter = createTRPCRouter({
             in: productIds,
           },
         },
+        select: {
+          content: false,
+        },
       });
 
       return {
@@ -67,6 +70,9 @@ export const checkoutRouter = createTRPCRouter({
               "tenant.slug": { equals: tenantSlug },
             },
           ],
+        },
+        select: {
+          content: false,
         },
       });
 

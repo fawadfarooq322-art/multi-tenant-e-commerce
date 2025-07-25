@@ -86,6 +86,9 @@ export const productsRouter = createTRPCRouter({
         sort,
         limit: input.limit,
         page: input.cursor,
+        select: {
+          content: false,
+        },
       });
 
       return formatProductsData(products);
@@ -98,6 +101,9 @@ export const productsRouter = createTRPCRouter({
         collection: "products",
         id: input.id,
         depth: 2,
+        select: {
+          content: false,
+        },
       });
 
       if (!product) {
