@@ -172,6 +172,9 @@ export interface Tenant {
    */
   slug: string;
   image?: (string | null) | Media;
+  /**
+   * The Stripe account ID for this tenant. Used for payments and subscriptions.
+   */
   stripeAccountId: string;
   /**
    * You cannot create products until you have submitted your Stripe details
@@ -239,6 +242,10 @@ export interface Product {
     hasNextPage?: boolean;
     totalDocs?: number;
   };
+  /**
+   * Protected content only visible to users who purchased this product. Add product documentation, downloadable files, getting started guides, bonus materials, etc. Support Markdown formatting.
+   */
+  content?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -275,6 +282,9 @@ export interface Order {
   name: string;
   user: string | User;
   product: string | Product;
+  /**
+   * The Stripe Checkout Session ID for this order.
+   */
   stripeCheckoutSessionId: string;
   updatedAt: string;
   createdAt: string;
@@ -428,6 +438,7 @@ export interface ProductsSelect<T extends boolean = true> {
   image?: T;
   refundPolicy?: T;
   reviews?: T;
+  content?: T;
   updatedAt?: T;
   createdAt?: T;
 }
