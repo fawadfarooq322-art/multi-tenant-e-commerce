@@ -9,11 +9,12 @@ export const Products: CollectionConfig = {
       if (isSuperAdmin(req?.user)) return true;
 
       const tenant = req.user?.tenants?.[0]?.tenant as Tenant;
-      return Boolean(tenant.stripeDetailsSubmitted);
+      return Boolean(tenant?.stripeDetailsSubmitted);
     },
   },
   admin: {
     useAsTitle: "name",
+    description: "You must submit your Stripe details to create products.",
   },
   fields: [
     {
