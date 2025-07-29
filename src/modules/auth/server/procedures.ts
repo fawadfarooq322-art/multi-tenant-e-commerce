@@ -5,6 +5,7 @@ import { loginSchema, registerSchema } from "../schemas";
 import { setAuthCookie } from "../utils";
 
 import { headers as getHeaders } from "next/headers";
+import { stripe } from "@/integrations/stripe/stripe.server";
 
 export const authRouter = createTRPCRouter({
   register: baseProcedure
@@ -44,12 +45,21 @@ export const authRouter = createTRPCRouter({
         });
       }
 
+      const stripeAccount = await stripe.accounts.create({});
+
+      if (!stripeAccount.id) {
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Failed to create Stripe account",
+        });
+      }
+
       const tenant = await ctx.db.create({
         collection: "tenants",
         data: {
           name: username,
           slug: username,
-          stripeAccountId: crypto.randomUUID(), // Generate a random stripe account id
+          stripeAccountId: stripeAccount.id,
         },
       });
 

@@ -10,7 +10,10 @@ export async function handleStripeWebhook(event: Stripe.Event) {
 
   const payload = await getPayload({ config });
 
-  const permittedEvents: string[] = ["checkout.session.completed"];
+  const permittedEvents: string[] = [
+    "checkout.session.completed",
+    "account.updated",
+  ];
 
   if (permittedEvents.includes(event.type)) {
     console.log("Event type is permitted: ", event.type);
@@ -65,6 +68,23 @@ export async function handleStripeWebhook(event: Stripe.Event) {
               },
             });
           }
+
+          break;
+
+        case "account.updated":
+          const account = event.data.object as Stripe.Account;
+
+          await payload.update({
+            collection: "tenants",
+            where: {
+              stripeAccountId: {
+                equals: account.id,
+              },
+            },
+            data: {
+              stripeDetailsSubmitted: account.details_submitted,
+            },
+          });
 
           break;
 

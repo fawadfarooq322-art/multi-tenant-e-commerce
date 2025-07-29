@@ -12,6 +12,7 @@ import { z } from "zod";
 import type Stripe from "stripe";
 import { StripeProductMetadata } from "@/integrations/stripe/stripe.types";
 import { createCheckoutSession } from "@/integrations/stripe/stripe.helpers";
+import { stripe } from "@/integrations/stripe/stripe.server";
 
 export const checkoutRouter = createTRPCRouter({
   getProducts: baseProcedure
@@ -135,4 +136,59 @@ export const checkoutRouter = createTRPCRouter({
         checkoutSessionUrl: checkoutSession.url,
       };
     }),
+
+  verify: protectedProcedure.mutation(async ({ ctx }) => {
+    const userId = ctx.session.user.id;
+
+    const user = await ctx.db.findByID({
+      collection: "users",
+      id: userId,
+      depth: 0,
+    });
+
+    console.log("User:", user);
+
+    if (!user) {
+      throw new TRPCError({
+        code: "NOT_FOUND",
+        message: "User not found",
+      });
+    }
+
+    const tenantId = user.tenants?.[0]?.tenant as string;
+
+    console.log("tenantId:", tenantId);
+
+    const tenant = await ctx.db.findByID({
+      collection: "tenants",
+      id: tenantId,
+    });
+
+    console.log("Tenant:", tenant);
+
+    if (!tenant) {
+      throw new TRPCError({
+        code: "NOT_FOUND",
+        message: "Tenant not found",
+      });
+    }
+
+    const accountLink = await stripe.accountLinks.create({
+      account: tenant.stripeAccountId,
+      refresh_url: `${process.env.NEXT_PUBLIC_APP_URL}/admin`,
+      return_url: `${process.env.NEXT_PUBLIC_APP_URL}/admin`,
+      type: "account_onboarding",
+    });
+
+    console.log("Account Link:", accountLink.url);
+
+    if (!accountLink.url) {
+      throw new TRPCError({
+        code: "INTERNAL_SERVER_ERROR",
+        message: "Failed to create account link",
+      });
+    }
+
+    return { url: accountLink.url };
+  }),
 });
