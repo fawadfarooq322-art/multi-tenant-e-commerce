@@ -13,6 +13,7 @@ import type Stripe from "stripe";
 import { StripeProductMetadata } from "@/integrations/stripe/stripe.types";
 import { createCheckoutSession } from "@/integrations/stripe/stripe.helpers";
 import { stripe } from "@/integrations/stripe/stripe.server";
+import { PLATFORM_FEE_PERCENTAGE } from "@/constants";
 
 export const checkoutRouter = createTRPCRouter({
   getProducts: baseProcedure
@@ -101,6 +102,13 @@ export const checkoutRouter = createTRPCRouter({
         });
       }
 
+      if (!tenant.stripeDetailsSubmitted) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Tenant not allowed to sell products",
+        });
+      }
+
       const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] =
         products.docs.map((product) => ({
           quantity: 1,
@@ -119,10 +127,20 @@ export const checkoutRouter = createTRPCRouter({
           },
         }));
 
+      const totalAmount = products.docs.reduce(
+        (sum, product) => sum + product.price * 100,
+        0
+      );
+
+      const platformFeeAmount = Math.round(
+        (totalAmount * PLATFORM_FEE_PERCENTAGE) / 100
+      );
+
       const checkoutSession = await createCheckoutSession({
         lineItems,
-        tenantSlug,
+        tenant,
         user: ctx.session.user,
+        platformFeeAmount,
       });
 
       if (!checkoutSession.url) {
@@ -146,8 +164,6 @@ export const checkoutRouter = createTRPCRouter({
       depth: 0,
     });
 
-    console.log("User:", user);
-
     if (!user) {
       throw new TRPCError({
         code: "NOT_FOUND",
@@ -157,14 +173,10 @@ export const checkoutRouter = createTRPCRouter({
 
     const tenantId = user.tenants?.[0]?.tenant as string;
 
-    console.log("tenantId:", tenantId);
-
     const tenant = await ctx.db.findByID({
       collection: "tenants",
       id: tenantId,
     });
-
-    console.log("Tenant:", tenant);
 
     if (!tenant) {
       throw new TRPCError({
@@ -179,8 +191,6 @@ export const checkoutRouter = createTRPCRouter({
       return_url: `${process.env.NEXT_PUBLIC_APP_URL}/admin`,
       type: "account_onboarding",
     });
-
-    console.log("Account Link:", accountLink.url);
 
     if (!accountLink.url) {
       throw new TRPCError({

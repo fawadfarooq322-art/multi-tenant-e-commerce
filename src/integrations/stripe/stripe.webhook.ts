@@ -44,6 +44,9 @@ export async function handleStripeWebhook(event: Stripe.Event) {
             checkoutSession.id,
             {
               expand: ["line_items.data.price.product"],
+            },
+            {
+              stripeAccount: event.account,
             }
           );
 
