@@ -12,7 +12,9 @@ export const productsRouter = createTRPCRouter({
   getMany: baseProcedure
     .input(getProductsSchema)
     .query(async ({ ctx, input }) => {
-      const where: Where = {};
+      const where: Where = {
+        isArchived: { not_equals: true }, // Only fetch non-archived products
+      };
       const sort: Sort = input.sort;
 
       if (input.minPrice && input.maxPrice) {
@@ -78,6 +80,12 @@ export const productsRouter = createTRPCRouter({
           equals: input.tenantSlug,
         };
       }
+      // Only show public products
+      else {
+        where["isPrivate"] = {
+          not_equals: true,
+        };
+      }
 
       const products = await ctx.db.find({
         collection: "products",
@@ -106,7 +114,7 @@ export const productsRouter = createTRPCRouter({
         },
       });
 
-      if (!product) {
+      if (!product || product.isArchived) {
         throw new TRPCError({
           code: "NOT_FOUND",
           message: "Product not found",

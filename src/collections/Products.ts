@@ -11,6 +11,7 @@ export const Products: CollectionConfig = {
       const tenant = req.user?.tenants?.[0]?.tenant as Tenant;
       return Boolean(tenant?.stripeDetailsSubmitted);
     },
+    delete: ({ req }) => isSuperAdmin(req?.user),
   },
   admin: {
     useAsTitle: "name",
@@ -24,7 +25,7 @@ export const Products: CollectionConfig = {
     },
     {
       name: "description",
-      type: "text",
+      type: "richText",
     },
     {
       name: "price",
@@ -69,11 +70,28 @@ export const Products: CollectionConfig = {
     },
     {
       name: "content",
-      // TODO: Change to rich text when available
-      type: "textarea",
+      type: "richText",
       admin: {
         description:
           "Protected content only visible to users who purchased this product. Add product documentation, downloadable files, getting started guides, bonus materials, etc. Support Markdown formatting.",
+      },
+    },
+    {
+      name: "isArchived",
+      label: "Archive",
+      defaultValue: false,
+      type: "checkbox",
+      admin: {
+        description: "Archive this product to hide it from the public store.",
+      },
+    },
+    {
+      name: "isPrivate",
+      label: "Private",
+      defaultValue: false,
+      type: "checkbox",
+      admin: {
+        description: "Hide this product from the public store.",
       },
     },
   ],
