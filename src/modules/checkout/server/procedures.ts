@@ -29,9 +29,16 @@ export const checkoutRouter = createTRPCRouter({
         collection: "products",
         depth: 2,
         where: {
-          id: {
-            in: productIds,
-          },
+          and: [
+            {
+              id: {
+                in: productIds,
+              },
+            },
+            {
+              isArchived: { not_equals: true },
+            },
+          ],
         },
         select: {
           content: false,
@@ -71,6 +78,7 @@ export const checkoutRouter = createTRPCRouter({
             {
               "tenant.slug": { equals: tenantSlug },
             },
+            { isArchived: { not_equals: true } },
           ],
         },
         select: {
