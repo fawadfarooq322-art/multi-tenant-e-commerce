@@ -4,6 +4,7 @@ import type Stripe from "stripe";
 import { StripeCheckoutSessionMetadata } from "./stripe.types";
 
 import { Tenant, User } from "@/payload-types";
+import { getTenantUrl } from "@/modules/tenants/utils";
 
 export async function createCheckoutSession({
   lineItems,
@@ -17,12 +18,14 @@ export async function createCheckoutSession({
   platformFeeAmount: number;
 }) {
   try {
+    const domain = getTenantUrl(tenant.slug);
+
     const checkoutSession: Stripe.Checkout.Session =
       await stripe.checkout.sessions.create(
         {
           customer_email: user.email,
-          success_url: `${process.env.NEXT_PUBLIC_APP_URL}/tenants/${tenant.slug}/checkout?success=true`,
-          cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/tenants/${tenant.slug}/checkout?cancel=true`,
+          success_url: `${domain}}/checkout?success=true`,
+          cancel_url: `${domain}}/checkout?cancel=true`,
           line_items: lineItems,
           mode: "payment",
           invoice_creation: {
