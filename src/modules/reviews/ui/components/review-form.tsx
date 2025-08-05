@@ -14,6 +14,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { StarPicker } from "@/components/shared/star-picker";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useTRPC } from "@/trpc/client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -159,6 +160,30 @@ export function ReviewForm({ productId, initialData }: Props) {
           </Button>
         )}
       </Form>
+    </div>
+  );
+}
+
+export function ReviewFormSkeleton() {
+  return (
+    <div className="flex flex-col gap-y-2">
+      {/* Title skeleton */}
+      <Skeleton className="h-6 w-48" />
+
+      <div className="flex flex-col gap-y-4">
+        {/* Star rating skeleton */}
+        <div className="flex gap-x-1">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Skeleton key={i} className="h-6 w-6 rounded-full" />
+          ))}
+        </div>
+
+        {/* Textarea skeleton */}
+        <Skeleton className="h-20 w-full rounded-md" />
+
+        {/* Button skeleton */}
+        <Skeleton className="h-10 w-32 rounded-md" />
+      </div>
     </div>
   );
 }

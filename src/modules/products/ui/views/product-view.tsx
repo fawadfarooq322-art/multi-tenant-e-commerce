@@ -15,6 +15,8 @@ import Link from "next/link";
 import { Fragment, useState } from "react";
 import { toast } from "sonner";
 
+import { RichText } from "@payloadcms/richtext-lexical/react";
+
 const CartButton = dynamic(
   () =>
     import("@/modules/products/ui/components/cart-button").then(
@@ -114,9 +116,7 @@ export function ProductView({ productId, tenantSlug }: ProductViewProps) {
 
             <div className="p-6">
               {product.description ? (
-                <p className="text-sm text-muted-foreground">
-                  {product.description}
-                </p>
+                <RichText data={product.description} />
               ) : (
                 <p className="text-sm text-muted-foreground">
                   No description available
@@ -186,6 +186,114 @@ export function ProductView({ productId, tenantSlug }: ProductViewProps) {
                       <div className="font-medium">
                         {product.ratingDistribution[stars]}%
                       </div>
+                    </Fragment>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ProductViewSkeleton() {
+  return (
+    <div className="px-4 lg:px-12 py-10">
+      <div className="border rounded-sm bg-white overflow-hidden">
+        {/* Product Image Skeleton */}
+        <div className="relative aspect-[3.9] border-b">
+          <Skeleton className="w-full h-full" />
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-6">
+          {/* Left Column - Product Details */}
+          <div className="col-span-4">
+            {/* Product Title */}
+            <div className="p-6">
+              <Skeleton className="h-10 w-3/4 mb-2" />
+            </div>
+
+            {/* Price and Tenant Info Bar */}
+            <div className="border-y flex">
+              <div className="px-6 py-4 border-r flex items-center justify-center">
+                <Skeleton className="h-8 w-20" />
+              </div>
+
+              <div className="px-6 py-4 flex items-center justify-center lg:border-r">
+                <div className="flex items-center gap-x-2">
+                  <Skeleton className="size-5 rounded-full" />
+                  <Skeleton className="h-4 w-24" />
+                </div>
+              </div>
+
+              <div className="hidden lg:flex px-6 py-4 items-center justify-center">
+                <div className="flex items-center gap-2">
+                  {/* Star rating skeleton */}
+                  <div className="flex gap-1">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Skeleton key={i} className="size-4" />
+                    ))}
+                  </div>
+                  <Skeleton className="h-4 w-16" />
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile Reviews Section */}
+            <div className="flex lg:hidden border-b px-6 py-4 items-center justify-center">
+              <div className="flex items-center gap-2">
+                <div className="flex gap-1">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Skeleton key={i} className="size-4" />
+                  ))}
+                </div>
+                <Skeleton className="h-4 w-16" />
+              </div>
+            </div>
+
+            {/* Product Description */}
+            <div className="p-6">
+              <div className="space-y-3">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-4 w-5/6" />
+                <Skeleton className="h-4 w-2/3" />
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column - Actions and Ratings */}
+          <div className="col-span-2">
+            <div className="border-t lg:border-t-0 lg:border-l h-full">
+              {/* Cart and Share Buttons */}
+              <div className="flex flex-col gap-4 p-6 border-b">
+                <div className="flex items-center gap-2">
+                  <Skeleton className="h-12 flex-1" />
+                  <Skeleton className="size-12" />
+                </div>
+                <Skeleton className="h-4 w-full" />
+              </div>
+
+              {/* Ratings Section */}
+              <div className="p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <Skeleton className="h-6 w-16" />
+                  <div className="flex items-center gap-1">
+                    <Skeleton className="size-4" />
+                    <Skeleton className="h-4 w-20" />
+                  </div>
+                </div>
+
+                {/* Rating Distribution */}
+                <div className="grid grid-cols-[auto_1fr_auto] gap-3">
+                  {[5, 4, 3, 2, 1].map((stars) => (
+                    <Fragment key={stars}>
+                      <Skeleton className="h-4 w-12" />
+                      <Skeleton className="h-4 w-full" />
+                      <Skeleton className="h-4 w-8" />
                     </Fragment>
                   ))}
                 </div>

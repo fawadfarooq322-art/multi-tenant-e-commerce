@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { NavbarItem } from "./navbar-item";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { MobileSidebar } from "./mobile-sidebar";
 import { useState } from "react";
 import { MenuIcon } from "lucide-react";
@@ -39,7 +40,7 @@ export function Navbar() {
 
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
-  const { data: session } = useSession();
+  const { data: session, isLoading } = useSession();
 
   return (
     <>
@@ -70,7 +71,12 @@ export function Navbar() {
           ))}
         </div>
 
-        {session?.user ? (
+        {isLoading ? (
+          <div className="hidden lg:flex">
+            <Skeleton className="h-full w-32 border-l border-r-0 border-t-0 border-b-0 rounded-none" />
+            <Skeleton className="h-full w-32 border-l border-r-0 border-t-0 border-b-0 rounded-none" />
+          </div>
+        ) : session?.user ? (
           <div className="hidden lg:flex">
             <Link
               prefetch
