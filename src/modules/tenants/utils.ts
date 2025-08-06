@@ -1,6 +1,9 @@
 export function getTenantUrl(tenantSlug: string) {
-  // In dev mode, use normal routing
-  if (process.env.NODE_ENV === "development") {
+  const isSubdomainRoutingEnabled =
+    process.env.NEXT_PUBLIC_ENABLE_SUBDOMAIN_ROUTING === "true";
+
+  // In dev mode or subdomain routing disabled, use normal routing
+  if (process.env.NODE_ENV === "development" || !isSubdomainRoutingEnabled) {
     return `${process.env.NEXT_PUBLIC_APP_URL}/tenants/${tenantSlug}`;
   }
 
