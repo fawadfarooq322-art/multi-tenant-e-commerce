@@ -5,6 +5,8 @@ import { DEFAULT_LIMIT } from "@/constants";
 
 import { LibraryView } from "@/modules/library/ui/views/library-view";
 
+export const dynamic = "force-dynamic";
+
 export default async function LibraryPage() {
   const queryClient = getQueryClient();
   void queryClient.prefetchInfiniteQuery(

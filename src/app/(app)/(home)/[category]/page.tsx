@@ -6,6 +6,8 @@ import { loadProductSortOptions } from "@/modules/products/hooks/use-product-sor
 import { ProductListView } from "@/modules/products/ui/views/product-list-view";
 import { SearchParams } from "nuqs/server";
 
+export const dynamic = "force-dynamic";
+
 interface Props {
   params: Promise<{
     category: string;
