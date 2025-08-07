@@ -14,8 +14,10 @@ export const setAuthCookie = async ({
     secure: process.env.NODE_ENV === "production",
     maxAge: 60 * 60 * 24 * 15, // 15 days
     path: "/",
-    // TODO: Ensure cross-domain is allowed
-    // sameSite: "none",
-    // domain: ""
+    ...(process.env.NODE_ENV !== "development" && {
+      sameSite: "none",
+      domain: process.env.NEXT_PUBLIC_ROOT_DOMAIN,
+      secure: true,
+    }),
   });
 };
