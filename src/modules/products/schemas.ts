@@ -3,6 +3,7 @@ import { SORT_OPTIONS } from "./constants";
 import { paginationSchema } from "@/schemas";
 
 export const getProductsSchema = paginationSchema.extend({
+  search: z.string().optional().nullable(),
   category: z.string().optional().nullable(),
   minPrice: z.string().optional().nullable(),
   maxPrice: z.string().optional().nullable(),

@@ -2,20 +2,32 @@
 
 import { Input } from "@/components/ui/input";
 import { BookmarkCheckIcon, ListFilterIcon, SearchIcon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CategoriesSidebar } from "../../../modules/categories/ui/components/categories-sidebar";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/modules/auth/hooks/use-session";
 import Link from "next/link";
+import { useProductFilters } from "@/modules/products/hooks/use-product-filters";
 
 interface SearchInputProps {
   disabled?: boolean;
 }
 
 export function SearchInput({ disabled }: SearchInputProps) {
+  const [filters, setFilters] = useProductFilters();
+  const [searchValue, setSearchValue] = useState(filters.search);
+
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const { data: session } = useSession();
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setFilters({ ...filters, search: searchValue });
+    }, 500);
+
+    return () => clearTimeout(timeoutId);
+  }, [searchValue, filters, setFilters]);
 
   return (
     <div className="flex items-center gap-x-2 w-full">
@@ -27,6 +39,8 @@ export function SearchInput({ disabled }: SearchInputProps) {
           disabled={disabled}
           placeholder="Search products"
           className="pl-8"
+          value={searchValue}
+          onChange={(e) => setSearchValue(e.target.value)}
         />
       </div>
 

@@ -2,6 +2,11 @@ import { useQueryStates } from "nuqs";
 import { createLoader, parseAsArrayOf, parseAsString } from "nuqs/server";
 
 const params = {
+  search: parseAsString
+    .withOptions({
+      clearOnDefault: true,
+    })
+    .withDefault(""),
   minPrice: parseAsString
     .withOptions({
       clearOnDefault: true,
