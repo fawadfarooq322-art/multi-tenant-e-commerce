@@ -2,7 +2,12 @@ import { loadProductFilters } from "@/modules/products/hooks/use-product-filters
 import { ProductListView } from "@/modules/products/ui/views/product-list-view";
 import { getQueryClient, trpc } from "@/trpc/server";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { Metadata } from "next";
 import { SearchParams } from "nuqs/server";
+
+export const metadata: Metadata = {
+  title: "Funroad - Tenant Page",
+};
 
 export const dynamic = "force-dynamic";
 

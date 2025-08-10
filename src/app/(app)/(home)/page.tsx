@@ -5,6 +5,11 @@ import { loadProductFilters } from "@/modules/products/hooks/use-product-filters
 import { loadProductSortOptions } from "@/modules/products/hooks/use-product-sort";
 import { ProductListView } from "@/modules/products/ui/views/product-list-view";
 import { SearchParams } from "nuqs/server";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Funroad - Home",
+};
 
 interface Props {
   searchParams: Promise<SearchParams>;

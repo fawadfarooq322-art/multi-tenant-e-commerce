@@ -4,6 +4,11 @@ import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { DEFAULT_LIMIT } from "@/constants";
 
 import { LibraryView } from "@/modules/library/ui/views/library-view";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Funroad - Library",
+};
 
 export const dynamic = "force-dynamic";
 

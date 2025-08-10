@@ -1,4 +1,9 @@
 import { CheckoutView } from "@/modules/checkout/ui/views/checkout-view";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Funroad - Checkout",
+};
 
 interface Props {
   params: Promise<{ slug: string }>;
