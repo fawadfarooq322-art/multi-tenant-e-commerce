@@ -24,8 +24,8 @@ export async function createCheckoutSession({
       await stripe.checkout.sessions.create(
         {
           customer_email: user.email,
-          success_url: `${domain}}/checkout?success=true`,
-          cancel_url: `${domain}}/checkout?cancel=true`,
+          success_url: `${domain}/checkout?success=true`,
+          cancel_url: `${domain}/checkout?cancel=true`,
           line_items: lineItems,
           mode: "payment",
           invoice_creation: {
