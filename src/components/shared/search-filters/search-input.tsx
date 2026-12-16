@@ -1,7 +1,11 @@
 "use client";
 
 import { Input } from "@/components/ui/input";
-import { BookmarkCheckIcon, ListFilterIcon, SearchIcon } from "lucide-react";
+import {
+  BookmarkCheckIcon,
+  ListFilterIcon,
+  SearchIcon,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { CategoriesSidebar } from "../../../modules/categories/ui/components/categories-sidebar";
 import { Button } from "@/components/ui/button";
@@ -34,11 +38,11 @@ export function SearchInput({ disabled }: SearchInputProps) {
       <CategoriesSidebar open={isSidebarOpen} onOpenChange={setIsSidebarOpen} />
 
       <div className="relative w-full">
-        <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-neutral-500 z-50" />
+        <SearchIcon className="absolute left-4 top-1/2 z-10 size-4 -translate-y-1/2 text-neutral-500" />
         <Input
           disabled={disabled}
-          placeholder="Search products"
-          className="pl-8"
+          placeholder="Search products, creators, and ideas"
+          className="h-12 rounded-full border-[#e7e5dc] bg-white pl-11 shadow-none focus-visible:ring-[#c4f36a]"
           value={searchValue}
           onChange={(e) => setSearchValue(e.target.value)}
         />
@@ -46,14 +50,18 @@ export function SearchInput({ disabled }: SearchInputProps) {
 
       <Button
         variant={"elevated"}
-        className="size-12 shrink-0 flex lg:hidden bg-white border-primary"
+        className="size-12 shrink-0 rounded-full border-[#e7e5dc] bg-white lg:hidden"
         onClick={() => setIsSidebarOpen(true)}
       >
         <ListFilterIcon />
       </Button>
 
       {session?.user && (
-        <Button variant={"elevated"} asChild>
+        <Button
+          variant={"elevated"}
+          className="h-12 shrink-0 rounded-full border-[#e7e5dc] bg-white px-5"
+          asChild
+        >
           <Link href="/library">
             <BookmarkCheckIcon />
             Library

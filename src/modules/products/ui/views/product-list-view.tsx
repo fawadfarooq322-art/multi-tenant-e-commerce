@@ -11,18 +11,25 @@ interface Props {
 
 export function ProductListView({ category, tenantSlug }: Props) {
   return (
-    <div className="px-4 lg:px-12 py-8 flex flex-col gap-4">
-      <div className="flex flex-col lg:flex-row lg:items-center gap-y-2 lg:gap-y-0 justify-between">
-        <p className="text-2xl font-bold">Curated for you</p>
+    <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div>
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#71736a]">
+            {tenantSlug ? "The collection" : "Made by independent creators"}
+          </p>
+          <h2 className="font-poppins text-3xl font-semibold tracking-tight sm:text-4xl">
+            {tenantSlug ? "Explore the store" : "Find your next favorite"}
+          </h2>
+        </div>
         <ProductSort />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-6 xl:grid-cols-8 gap-y-6 gap-x-12">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-7 lg:grid-cols-12">
         <div className="lg:col-span-2">
           <ProductFilters />
         </div>
 
-        <div className="lg:col-span-4 xl:col-span-6">
+        <div className="lg:col-span-10">
           <Suspense fallback={<ProductListSkeleton />}>
             <ProductListContainer category={category} tenantSlug={tenantSlug} />
           </Suspense>

@@ -1,30 +1,18 @@
 import { Navbar } from "@/components/shared/navbar";
 import { Footer } from "@/components/shared/footer";
-import {
-  SearchFilters,
-  SearchFiltersSkeleton,
-} from "@/components/shared/search-filters";
-import { getQueryClient, trpc } from "@/trpc/server";
-import { Suspense } from "react";
+import { SellerCorner } from "@/components/shared/seller-corner";
 
 export default async function HomeLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const queryClient = getQueryClient();
-  void queryClient.prefetchQuery(trpc.categories.getMany.queryOptions());
-
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col bg-[#f7f6f0] text-[#20211d]">
       <Navbar />
-
-      <Suspense fallback={<SearchFiltersSkeleton />}>
-        <SearchFilters />
-      </Suspense>
-
-      <main className="flex-1 bg-[#F4F4F0]">{children}</main>
+      <main className="flex-1">{children}</main>
       <Footer />
+      <SellerCorner />
     </div>
   );
 }

@@ -6,6 +6,8 @@ import { setAuthCookie } from "../utils";
 
 import { headers as getHeaders } from "next/headers";
 import { stripe } from "@/integrations/stripe/stripe.server";
+import { randomUUID } from "crypto";
+import { buyerRegisterSchema } from "../schemas";
 
 export const authRouter = createTRPCRouter({
   register: baseProcedure
@@ -85,6 +87,60 @@ export const authRouter = createTRPCRouter({
         throw new TRPCError({
           code: "UNAUTHORIZED",
           message: "Invalid email or password",
+        });
+      }
+
+      await setAuthCookie({
+        prefix: ctx.db.config.cookiePrefix,
+        value: data.token,
+      });
+
+      return data;
+    }),
+
+  registerBuyer: baseProcedure
+    .input(buyerRegisterSchema)
+    .mutation(async ({ ctx, input }) => {
+      const { email, password } = input;
+
+      const existingUser = await ctx.db.find({
+        collection: "users",
+        limit: 1,
+        where: {
+          email: {
+            equals: email,
+          },
+        },
+      });
+
+      if (existingUser.docs.length > 0) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Email already exists",
+        });
+      }
+
+      await ctx.db.create({
+        collection: "users",
+        data: {
+          username: `buyer-${randomUUID()}`,
+          email,
+          password,
+        },
+      });
+
+      const data = await ctx.db.login({
+        collection: "users",
+        data: {
+          email,
+          password,
+        },
+      });
+
+      if (!data.token) {
+        throw new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "Could not sign in with the new account",
         });
       }
 

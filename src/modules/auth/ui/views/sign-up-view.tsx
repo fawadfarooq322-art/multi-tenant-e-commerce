@@ -170,6 +170,16 @@ export function SignUpView() {
             Sign In
           </Link>
         </p>
+        <p className="text-center text-sm text-muted-foreground">
+          Shopping instead?{" "}
+          <Link
+            prefetch
+            href="/buyer-sign-up"
+            className="font-medium text-pink-400 hover:underline"
+          >
+            Create a buyer account
+          </Link>
+        </p>
       </form>
     </Form>
   );

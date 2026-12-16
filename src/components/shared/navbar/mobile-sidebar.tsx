@@ -14,12 +14,14 @@ interface MobileSidebarProps {
   }[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  isAuthenticated: boolean;
 }
 
 export function MobileSidebar({
   items,
   open,
   onOpenChange,
+  isAuthenticated,
 }: MobileSidebarProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -40,22 +42,24 @@ export function MobileSidebar({
             </Link>
           ))}
 
-          <div className="border-t">
-            <Link
-              href="/sign-in"
-              className="w-full text-left p-4 hover:bg-black hover:text-white flex items-center text-base font-medium"
-              onClick={() => onOpenChange(false)}
-            >
-              Login
-            </Link>
-
-            <Link
-              href="/sign-up"
-              className="w-full text-left p-4 hover:bg-black hover:text-white flex items-center text-base font-medium"
-              onClick={() => onOpenChange(false)}
-            >
-              Start selling
-            </Link>
+          <div className="border-t p-3">
+            {isAuthenticated ? (
+              <Link
+                href="/admin"
+                className="flex w-full items-center rounded-xl bg-[#20211d] p-4 text-base font-semibold text-white"
+                onClick={() => onOpenChange(false)}
+              >
+                Dashboard
+              </Link>
+            ) : (
+              <Link
+                href="/sign-in"
+                className="flex w-full items-center rounded-xl p-4 text-base font-medium hover:bg-[#efeee6]"
+                onClick={() => onOpenChange(false)}
+              >
+                Sign in
+              </Link>
+            )}
           </div>
         </ScrollArea>
       </SheetContent>

@@ -65,8 +65,8 @@ export function SignInView() {
             asChild
             className="border-none text-base hover:underline font-medium text-pink-400 hover:text-pink-400"
           >
-            <Link prefetch href="/sign-up">
-              Sign Up
+            <Link prefetch href="/buyer-sign-up">
+              Create buyer account
             </Link>
           </Button>
         </div>
@@ -124,13 +124,23 @@ export function SignInView() {
         </Button>
 
         <p className="text-sm text-center">
-          Don&apos;t have an account?&nbsp;
+          New to Funroad?&nbsp;
+          <Link
+            prefetch
+            href="/buyer-sign-up"
+            className="text-pink-400 hover:underline font-medium"
+          >
+            Create a buyer account
+          </Link>
+        </p>
+        <p className="text-center text-sm text-muted-foreground">
+          Want to sell instead?{" "}
           <Link
             prefetch
             href="/sign-up"
-            className="text-pink-400 hover:underline font-medium"
+            className="font-medium text-pink-400 hover:underline"
           >
-            Sign Up
+            Open a store
           </Link>
         </p>
       </form>

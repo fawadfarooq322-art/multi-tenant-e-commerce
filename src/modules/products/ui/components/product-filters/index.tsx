@@ -36,12 +36,12 @@ export function ProductFilters() {
   };
 
   return (
-    <div className="border rounded-md bg-white">
-      <div className="p-4 border-b flex items-center justify-between">
-        <p className="font-semibold text-lg">Filters</p>
+    <div className="overflow-hidden rounded-2xl border border-[#e7e5dc] bg-white">
+      <div className="flex items-center justify-between border-b border-[#e7e5dc] p-4">
+        <p className="text-base font-semibold">Refine your search</p>
         {hasAnyFilter && (
           <button
-            className="underline cursor-pointer"
+            className="cursor-pointer text-xs font-semibold text-[#6d6e65] underline underline-offset-4"
             type="button"
             onClick={handleClear}
           >

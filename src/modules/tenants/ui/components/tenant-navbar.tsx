@@ -43,7 +43,7 @@ export function TenantNavbar({ slug }: Props) {
           <p className="text-xl">{tenant?.name}</p>
         </Link>
 
-        <CheckoutButton tenantSlug={slug} hideIfEmpty />
+        <CheckoutButton tenantSlug={slug} />
       </div>
     </nav>
   );

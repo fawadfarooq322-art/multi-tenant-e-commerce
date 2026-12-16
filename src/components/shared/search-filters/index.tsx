@@ -37,9 +37,11 @@ export function SearchFilters() {
 
   return (
     <div
-      className="px-4 lg:px-12 flex flex-col border-b gap-4 w-full py-8"
+      className="flex w-full flex-col gap-4 rounded-3xl border border-[#e7e5dc] px-4 py-5 shadow-sm sm:px-6 lg:px-7"
       style={{
-        backgroundColor: activeCategoryColor,
+        backgroundColor: activeCategorySlug
+          ? activeCategoryColor
+          : "#ffffff",
       }}
     >
       <SearchInput />
@@ -60,9 +62,9 @@ export function SearchFilters() {
 export function SearchFiltersSkeleton() {
   return (
     <div
-      className="px-4 lg:px-12 flex flex-col border-b gap-4 w-full py-8"
+      className="flex w-full flex-col gap-4 rounded-3xl border border-[#e7e5dc] px-4 py-5 shadow-sm sm:px-6 lg:px-7"
       style={{
-        backgroundColor: DEFAULT_BG_COLOR,
+        backgroundColor: "#ffffff",
       }}
     >
       <Skeleton className="w-full h-12 bg-gray-200/70" />

@@ -14,8 +14,8 @@ export function NavbarItem({ href, children, isActive }: NavbarItemProps) {
     <Button
       variant={"outline"}
       className={cn(
-        "bg-transparent hover:bg-transparent border-transparent hover:border-primary rounded-full px-3.5 text-lg",
-        isActive && "bg-black text-white hover:bg-black hover:text-white"
+        "h-10 rounded-full border-transparent bg-transparent px-4 text-sm text-[#62635b] hover:border-transparent hover:bg-[#efeee6] hover:text-[#20211d]",
+        isActive && "bg-[#efeee6] font-semibold text-[#20211d] hover:bg-[#efeee6]"
       )}
       asChild
     >
