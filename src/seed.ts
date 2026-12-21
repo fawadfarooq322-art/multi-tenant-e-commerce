@@ -135,59 +135,144 @@ const tags = [
   { name: "Business Planning" },
 ];
 
+const sampleProducts = [
+  { name: "Freelance Client Planner", price: 19 },
+  { name: "Social Media Launch Kit", price: 29 },
+  { name: "Notion Productivity System", price: 24 },
+  { name: "Pitch Deck Template", price: 34 },
+  { name: "Creator Finance Spreadsheet", price: 15 },
+  { name: "Brand Color and Typography Guide", price: 21 },
+];
+
 async function seed() {
   const payload = await getPayload({ config });
-
-  // Create super admin user
-  await payload.create({
-    collection: "users",
-    data: {
-      email: "admin@funroad.com",
-      username: "admin",
-      password: "admin",
-      roles: ["super-admin"],
-    },
-  });
 
   console.log("Seeding categories...");
 
   for (const category of categories) {
-    const parentCategory = await payload.create({
-      collection: "categories",
-      data: {
-        name: category.name,
-        slug: category.slug,
-        color: category.color,
-        parent: null,
-      },
-    });
+    let parentCategory = (
+      await payload.find({
+        collection: "categories",
+        limit: 1,
+        pagination: false,
+        where: { slug: { equals: category.slug } },
+      })
+    ).docs[0];
 
-    for (const subcategory of category.subcategories || []) {
-      await payload.create({
+    if (!parentCategory) {
+      parentCategory = await payload.create({
         collection: "categories",
         data: {
-          name: subcategory.name,
-          slug: subcategory.slug,
-          parent: parentCategory.id,
+          name: category.name,
+          slug: category.slug,
+          color: category.color,
+          parent: null,
+        },
+      });
+    }
+
+    for (const subcategory of category.subcategories || []) {
+      const existingSubcategory = await payload.find({
+        collection: "categories",
+        limit: 1,
+        pagination: false,
+        where: { slug: { equals: subcategory.slug } },
+      });
+
+      if (existingSubcategory.docs.length === 0) {
+        await payload.create({
+          collection: "categories",
+          data: {
+            name: subcategory.name,
+            slug: subcategory.slug,
+            parent: parentCategory.id,
+          },
+        });
+      }
+    }
+  }
+
+  console.log("Categories seeded successfully");
+  console.log("Seeding tags...");
+
+  for (const tag of tags) {
+    const existingTag = await payload.find({
+      collection: "tags",
+      limit: 1,
+      pagination: false,
+      where: { name: { equals: tag.name } },
+    });
+
+    if (existingTag.docs.length === 0) {
+      await payload.create({
+        collection: "tags",
+        data: { name: tag.name },
+      });
+    }
+  }
+
+  console.log("Tags seeded successfully");
+
+  const allCategory = (
+    await payload.find({
+      collection: "categories",
+      limit: 1,
+      pagination: false,
+      where: { slug: { equals: "all" } },
+    })
+  ).docs[0];
+
+  if (!allCategory) throw new Error("The 'all' category could not be found.");
+
+  let demoTenant = (
+    await payload.find({
+      collection: "tenants",
+      limit: 1,
+      pagination: false,
+      where: { slug: { equals: "demo-store" } },
+    })
+  ).docs[0];
+
+  if (!demoTenant) {
+    demoTenant = await payload.create({
+      collection: "tenants",
+      data: {
+        name: "Demo Store",
+        slug: "demo-store",
+        stripeAccountId: "acct_demo_seed_store",
+        stripeDetailsSubmitted: false,
+      },
+    });
+  }
+
+  console.log("Seeding demo products...");
+
+  for (const product of sampleProducts) {
+    const existingProduct = await payload.find({
+      collection: "products",
+      limit: 1,
+      pagination: false,
+      where: { name: { equals: product.name } },
+    });
+
+    if (existingProduct.docs.length === 0) {
+      await payload.create({
+        collection: "products",
+        data: {
+          tenant: demoTenant.id,
+          name: product.name,
+          price: product.price,
+          category: allCategory.id,
+          reviews: { docs: [] },
+          isArchived: false,
+          isPrivate: false,
+          refundPolicy: "7-day",
         },
       });
     }
   }
 
-  console.log("Categories seeded successfully");
-
-  console.log("Seeding tags...");
-
-  for (const tag of tags) {
-    await payload.create({
-      collection: "tags",
-      data: {
-        name: tag.name,
-      },
-    });
-  }
-
-  console.log("Tags seeded successfully");
+  console.log("Demo products seeded successfully");
 }
 
 seed().then(() => {

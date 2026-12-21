@@ -9,7 +9,7 @@ export function TenantFooter() {
           href={`${process.env.NEXT_PUBLIC_APP_URL!}`}
           className="text-2xl font-semibold font-poppins"
         >
-          funroad
+          TenantFlow
         </Link>
       </div>
     </nav>

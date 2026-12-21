@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { BookmarkCheck, LayoutDashboard, LogIn, Sparkles } from "lucide-react";
+import {
+  BookmarkCheck,
+  LayoutDashboard,
+  LogIn,
+  Search,
+  Sparkles,
+} from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,11 +20,11 @@ export function Navbar() {
     Boolean(user?.tenants?.length) || user?.roles?.includes("super-admin");
 
   return (
-    <nav className="sticky top-0 z-40 flex h-[76px] items-center justify-between border-b border-[#e7e5dc] bg-[#fbfaf7]/90 font-medium backdrop-blur-xl">
+    <nav className="sticky top-0 z-40 flex h-[76px] items-center justify-between border-b border-[#e7e5dc] bg-[#fbfaf7]/95 font-medium backdrop-blur-xl">
       <Link
         href="/"
         className="flex items-center gap-2.5 pl-5 sm:pl-8"
-        aria-label="Funroad home"
+        aria-label="TenantFlow home"
       >
         <span className="flex size-9 items-center justify-center rounded-xl bg-[#c4f36a] text-[#20211d]">
           <Sparkles className="size-5" />
@@ -28,11 +34,18 @@ export function Navbar() {
             "font-poppins text-2xl font-semibold tracking-tight sm:text-3xl"
           )}
         >
-          funroad
+          TenantFlow
         </span>
       </Link>
 
-      <div className="flex items-center gap-2 pr-4 sm:gap-3 sm:pr-6">
+      <div className="flex items-center gap-1 pr-4 sm:gap-3 sm:pr-6">
+        <Link
+          href="/#discover"
+          className="hidden h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-[#5d5f56] hover:bg-[#efeee6] md:inline-flex"
+        >
+          <Search className="size-4" />
+          Browse
+        </Link>
         {isLoading ? (
           <Skeleton className="h-10 w-24 rounded-full" />
         ) : user ? (

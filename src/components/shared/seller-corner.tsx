@@ -8,7 +8,7 @@ export function SellerCorner() {
         <span className="flex size-8 items-center justify-center rounded-full bg-[#c4f36a] text-[#25261f]">
           <Store className="size-4" />
         </span>
-        <span>Sell on Funroad</span>
+        <span>Sell on TenantFlow</span>
         <ChevronUp className="size-4 transition-transform group-open:rotate-180" />
       </summary>
 

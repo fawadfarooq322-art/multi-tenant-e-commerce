@@ -55,23 +55,19 @@ export function SignInView() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="flex flex-col gap-y-6 p-4 lg:p-16"
+        className="flex flex-col gap-y-5"
       >
-        <div className="flex items-center justify-between mb-4">
-          <h1 className="text-2xl font-semibold font-poppins">funroad</h1>
-
-          <Button
-            variant={"ghost"}
-            asChild
-            className="border-none text-base hover:underline font-medium text-pink-400 hover:text-pink-400"
-          >
-            <Link prefetch href="/buyer-sign-up">
-              Create buyer account
-            </Link>
-          </Button>
+        <div className="mb-2">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#68705c]">
+            Account access
+          </p>
+          <h1 className="font-poppins text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#171812] sm:text-5xl">
+            Welcome back
+          </h1>
+          <p className="mt-3 text-sm leading-6 text-[#6f7168]">
+            Sign in to manage a storefront or access your library.
+          </p>
         </div>
-
-        <h1 className="text-4xl font-medium mb-4">Welcome back!</h1>
 
         <FormField
           control={form.control}
@@ -117,18 +113,18 @@ export function SignInView() {
           type="submit"
           variant={"elevated"}
           size={"lg"}
-          className="bg-black text-white hover:bg-pink-400 hover:text-primary"
+          className="h-12 rounded-full bg-[#171812] text-white hover:bg-[#34362d]"
           disabled={isPending}
         >
-          {isPending ? "Logging in..." : "Login"}
+          {isPending ? "Signing in..." : "Sign in"}
         </Button>
 
         <p className="text-sm text-center">
-          New to Funroad?&nbsp;
+          New to TenantFlow?&nbsp;
           <Link
             prefetch
             href="/buyer-sign-up"
-            className="text-pink-400 hover:underline font-medium"
+            className="font-medium text-[#171812] underline underline-offset-4"
           >
             Create a buyer account
           </Link>
@@ -138,7 +134,7 @@ export function SignInView() {
           <Link
             prefetch
             href="/sign-up"
-            className="font-medium text-pink-400 hover:underline"
+            className="font-medium text-[#171812] underline underline-offset-4"
           >
             Open a store
           </Link>

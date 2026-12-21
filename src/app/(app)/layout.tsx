@@ -16,7 +16,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Funroad",
+  title: "TenantFlow",
   description: "A marketplace for digital products",
 };
 

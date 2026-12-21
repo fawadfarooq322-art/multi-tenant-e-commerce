@@ -58,7 +58,7 @@ export function BuyerSignUpView() {
         className="flex flex-col gap-y-6 p-4 lg:p-16"
       >
         <div className="mb-4 flex items-center justify-between">
-          <h1 className="font-poppins text-2xl font-semibold">funroad</h1>
+          <h1 className="font-poppins text-2xl font-semibold">TenantFlow</h1>
           <Button variant="ghost" asChild>
             <Link prefetch href="/sign-in">
               Sign in

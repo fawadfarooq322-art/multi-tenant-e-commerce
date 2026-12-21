@@ -64,25 +64,27 @@ export function SignUpView() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="flex flex-col gap-y-6 p-4 lg:p-16"
+        className="flex flex-col gap-y-5"
       >
-        <div className="flex items-center justify-between mb-4">
-          <h1 className="text-2xl font-semibold font-poppins">funroad</h1>
-
-          <Button
-            variant={"ghost"}
-            asChild
-            className="border-none text-base hover:underline font-medium text-pink-400 hover:text-pink-400"
-          >
-            <Link prefetch href="/sign-in">
-              Sign In
-            </Link>
-          </Button>
+        <div className="mb-2">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#68705c]">
+            Seller application
+          </p>
+          <h1 className="font-poppins text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#171812] sm:text-5xl">
+            Open your digital storefront
+          </h1>
+          <p className="mt-3 text-sm leading-6 text-[#6f7168]">
+            Create your seller account and choose a store name. Stripe setup
+            comes next.
+          </p>
         </div>
 
-        <h1 className="text-4xl font-medium mb-4">
-          Join over 100,000+ creators and start selling your products
-        </h1>
+        <div className="flex items-center justify-between rounded-2xl border border-[#e1e2da] bg-white px-4 py-3 text-sm">
+          <span className="text-[#74766d]">Already selling?</span>
+          <Link prefetch href="/sign-in" className="font-semibold text-[#171812] underline underline-offset-4">
+            Sign in
+          </Link>
+        </div>
 
         <FormField
           control={form.control}
@@ -154,28 +156,17 @@ export function SignUpView() {
           type="submit"
           variant={"elevated"}
           size={"lg"}
-          className="bg-black text-white hover:bg-pink-400 hover:text-primary"
+          className="h-12 rounded-full bg-[#171812] text-white hover:bg-[#34362d]"
           disabled={isPending}
         >
-          {isPending ? "Creating account..." : "Create account"}
+          {isPending ? "Creating storefront..." : "Create seller account"}
         </Button>
-
-        <p className="text-sm text-center">
-          Already have an account?&nbsp;
-          <Link
-            prefetch
-            href="/sign-in"
-            className="text-pink-400 hover:underline font-medium"
-          >
-            Sign In
-          </Link>
-        </p>
         <p className="text-center text-sm text-muted-foreground">
           Shopping instead?{" "}
           <Link
             prefetch
             href="/buyer-sign-up"
-            className="font-medium text-pink-400 hover:underline"
+            className="font-medium text-[#171812] underline underline-offset-4"
           >
             Create a buyer account
           </Link>

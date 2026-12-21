@@ -14,7 +14,7 @@ import {
 import { HomeHero } from "@/modules/home/ui/components/home-hero";
 
 export const metadata: Metadata = {
-  title: "Funroad | Digital goods from independent creators",
+  title: "TenantFlow | Digital goods from independent creators",
   description:
     "Discover useful digital products from independent creators, or open a store of your own.",
 };
