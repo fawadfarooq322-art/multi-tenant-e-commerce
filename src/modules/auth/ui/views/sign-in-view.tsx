@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Loader2 } from "lucide-react";
 import {
   Form,
   FormControl,
@@ -113,10 +114,17 @@ export function SignInView() {
           type="submit"
           variant={"elevated"}
           size={"lg"}
-          className="h-12 rounded-full bg-[#171812] text-white hover:bg-[#34362d]"
+          className="h-12 rounded-full bg-[#171812] text-white hover:bg-[#34362d] transition-colors flex items-center gap-2"
           disabled={isPending}
         >
-          {isPending ? "Signing in..." : "Sign in"}
+          {isPending ? (
+            <span>
+              <Loader2 className="size-4 animate-spin" />
+              Signing in...
+            </span>
+          ) : (
+            <span>Sign in</span>
+          )}
         </Button>
 
         <p className="text-sm text-center">

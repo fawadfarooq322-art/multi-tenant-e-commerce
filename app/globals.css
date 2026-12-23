@@ -1,0 +1,104 @@
+/* =============================================
+   TenantFlow Premium E-Commerce Global Styles
+   Inspired by aniq-ui design system – modern, spacious,
+   premium typography and muted‑vibrant palette.
+  =============================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS custom properties – single source of truth */
+:root {
+  --tf-bg: #0a0a0f;
+  --tf-fg: #e8e8f0;
+  --tf-muted: #7a7a8e;
+  --tf-accent: #c53030;
+  --tf-card: #16161f;
+  --tf-border: #2a2a3a;
+  --tf-radius: 0.5rem;
+}
+
+/* Body and background */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  background-color: var(--tf-bg);
+  color: var(--tf-fg);
+}
+
+/* Link styles */
+a {
+  color: var(--tf-accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: #f68787;
+}
+
+/* Card base */
+.card {
+  background: var(--tf-card);
+  border: 1px solid var(--tf-border);
+  border-radius: var(--tf-radius);
+  padding: 1.5rem;
+}
+
+/* Buttons – primary accent */
+.btn-primary {
+  background: var(--tf-accent);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--tf-radius);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.btn-primary:hover {
+  background: #f68787;
+  transform: translateY(-2px);
+}
+.btn-primary:focus-visible {
+  outline: 2px solid var(--tf-fg);
+  outline-offset: 2px;
+}
+
+/* Input base */
+input,
+select,
+textarea {
+  background: var(--tf-card);
+  border: 1px solid var(--tf-border);
+  color: var(--tf-fg);
+  border-radius: var(--tf-radius);
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--tf-accent);
+  box-shadow: 0 0 0 3px rgba(197, 48, 48, 0.15);
+}
+
+/* Focus ring for Radix/other components */
+*:focus-visible {
+  outline: 2px solid var(--tf-accent);
+  outline-offset: 2px;
+}
+
+/* Reduce motion for some animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
